@@ -1,0 +1,7 @@
+interface:
+  display_name: "Resource Atlas"
+  short_description: "研究链接与本地资源，生成 Markdown 档案，通过网页浏览并维护可追溯的资料库"
+  default_prompt: "使用 $resource-atlas 研究并收录这个资源，沿用已有资料库配置。"
+
+policy:
+  allow_implicit_invocation: true

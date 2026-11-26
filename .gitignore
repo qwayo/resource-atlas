@@ -1,0 +1,35 @@
+# Python 环境与运行缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# 本地依赖
+node_modules/
+
+# 本机资料库位置与登记锁（旧版位于技能目录）
+/libraries.txt
+/libraries.lock
+/skills/resource-atlas/libraries.txt
+/skills/resource-atlas/libraries.lock
+
+# 本地密钥配置；示例文件可纳入版本管理
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# 操作系统生成文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 本地工作记录
+/.scratch/

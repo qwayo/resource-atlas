@@ -1,0 +1,68 @@
+{
+  "plan_id": "atlas-20261115-01",
+  "kind": "reindex",
+  "title": "资料库入口更新计划",
+  "library": "E:/Resources/ResourceAtlas",
+  "summary": "按现有简报重建资源目录，更新共享入口和 Markdown 导航。替换共享入口前，先保全有手动修改的旧版本。",
+  "current": {
+    "briefs": 10,
+    "reports": 7,
+    "domains": 4
+  },
+  "operations": [
+    {
+      "action": "copy",
+      "title": "保全现有入口",
+      "path": "index.html",
+      "destination": ".atlas/backups/index.html",
+      "reason": "保留入口中的手动修改，供重建后对照。",
+      "前置核对": "确认备份位置没有同名文件；如果无法保全，先暂停替换。"
+    },
+    {
+      "action": "write",
+      "title": "刷新资源目录",
+      "source": "各资源的 brief.md",
+      "path": ".atlas/catalog.json",
+      "reason": "重新汇总领域、类型、摘要和文档路径，供资料库入口读取。"
+    },
+    {
+      "action": "replace",
+      "title": "更新共享入口",
+      "source": ".atlas/catalog.json",
+      "path": "index.html",
+      "reason": "使用新目录展示资源索引，替换前核对旧入口的副本。",
+      "依赖": "先保全现有入口并刷新资源目录。"
+    },
+    {
+      "action": "write",
+      "title": "更新 Markdown 导航",
+      "source": ".atlas/catalog.json",
+      "path": "INDEX.md",
+      "reason": "按领域整理资源链接，方便从文件系统或 Obsidian 查找。"
+    }
+  ],
+  "warnings": [
+    {
+      "message": "备份位置如果已有同名文件，需要另定保全位置。",
+      "path": ".atlas/backups/index.html"
+    }
+  ],
+  "conflicts": [
+    {
+      "message": "现有共享入口有手动修改。请先核对要保留的内容，再决定是否替换。",
+      "path": "index.html",
+      "拟保全位置": ".atlas/backups/index.html",
+      "范围": "仅当前资料库的共享入口。"
+    }
+  ],
+  "impacts": [
+    "资源筛选与导航链接将由新目录提供。简报、研究报告和来源文件不在调整范围内。"
+  ],
+  "config": {
+    "read_only": true,
+    "port": 9350,
+    "obsidian_vault": null,
+    "auto_commit": false
+  },
+  "索引范围": "使用现有简报刷新资料库入口和导航。"
+}

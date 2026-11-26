@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish versioned package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: skills/resource-atlas/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r skills/resource-atlas/requirements.txt
+      - name: Verify tag and committed package
+        run: python -X utf8 scripts/check_release.py --tag "$GITHUB_REF_NAME"
+      - name: Build package from source
+        run: python -X utf8 scripts/package_skill.py --out "$RUNNER_TEMP/resource-atlas.zip"
+      - name: Verify built package
+        run: python -X utf8 scripts/check_release.py --tag "$GITHUB_REF_NAME" --archive "$RUNNER_TEMP/resource-atlas.zip"
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/resource-atlas-${version}.zip#Resource Atlas ${version} (ZIP)" \
+            "dist/resource-atlas-${version}.sha256#SHA-256" \
+            --title "Resource Atlas ${version}" \
+            --generate-notes \
+            --verify-tag

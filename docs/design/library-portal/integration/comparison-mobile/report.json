@@ -1,0 +1,49 @@
+[
+  {
+    "file": "stitch.png",
+    "width": 844,
+    "height": 924,
+    "columns": 2,
+    "items": [
+      {
+        "naturalWidth": 390,
+        "naturalHeight": 844,
+        "scale": 1,
+        "renderScale": 1,
+        "sourceCrop": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "width": 390,
+        "height": 844,
+        "labelHeight": 32,
+        "x": 24,
+        "y": 24,
+        "label": "已确认原型",
+        "labelY": 876
+      },
+      {
+        "naturalWidth": 390,
+        "naturalHeight": 844,
+        "scale": 1,
+        "renderScale": 1,
+        "sourceCrop": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "width": 390,
+        "height": 844,
+        "labelHeight": 32,
+        "x": 430,
+        "y": 24,
+        "label": "正式模板 · 隔离示例库",
+        "labelY": 876
+      }
+    ],
+    "issues": []
+  }
+]

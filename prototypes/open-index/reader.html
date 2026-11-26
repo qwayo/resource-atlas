@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>文档阅读 · Resource Atlas</title>
+  <script src="./boot.js"></script>
+  <link rel="stylesheet" href="./common.css">
+  <link rel="stylesheet" href="./reader.css">
+  <script type="module" src="./reader.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到阅读区</a>
+  <div class="page">
+    <header id="site-header"></header>
+    <main id="main" tabindex="-1">
+      <div class="reader-toolbar">
+        <a id="back-to-library" class="text-button" href="./index.html">返回资源索引</a>
+      </div>
+      <div class="reader-spread">
+        <header id="reader-intro" class="reader-intro" data-enter hidden>
+          <div class="reader-context">
+            <span id="reader-domain" class="reader-domain"></span>
+            <span id="reader-types" class="tags"></span>
+            <span id="reader-favorite" class="readonly-label" hidden>已收藏</span>
+            <time id="reader-updated" class="reader-updated mono" hidden></time>
+          </div>
+          <h1 id="reader-title" tabindex="-1"></h1>
+          <p id="reader-summary" class="reader-summary" hidden></p>
+          <div class="reader-controls">
+            <nav class="reader-documents" aria-label="切换资源文档">
+              <a id="report-link" data-reader-link hidden>研究报告</a>
+              <a id="brief-link" data-reader-link hidden>简报</a>
+            </nav>
+            <a id="raw-document" class="text-button" target="_blank" rel="noopener" aria-label="查看原文（新标签页）">查看原文</a>
+          </div>
+        </header>
+
+        <aside id="reader-rail" class="reader-rail" data-enter hidden>
+          <details id="reader-guide">
+            <summary class="accent-panel guide-trigger">
+              <span>目录与归档</span>
+              <span id="outline-count" class="mono" hidden></span>
+              <span id="guide-chevron" class="guide-chevron" aria-hidden="true"></span>
+              <span class="panel-word guide-word" aria-hidden="true">READ</span>
+            </summary>
+            <div id="guide-content">
+              <nav aria-label="文档目录" id="outline-navigation" hidden>
+                <ol id="document-outline" class="reader-contents"></ol>
+              </nav>
+              <p id="outline-empty" class="outline-empty" hidden>本篇文档无分节。</p>
+              <section class="reader-archive" aria-labelledby="archive-label">
+                <h2 id="archive-label">归档路径</h2>
+                <code id="document-path"></code>
+                <button type="button" id="copy-path" class="text-button">复制路径</button>
+                <p id="copy-feedback" class="inline-feedback" role="status"></p>
+                <a id="obsidian-open" class="text-button" hidden>在 Obsidian 中打开</a>
+                <details id="obsidian-help">
+                  <summary>在 Obsidian 中查找</summary>
+                  <p>尚未配置 Obsidian 库名。已同步资料库时，可按上方归档路径定位文件。</p>
+                </details>
+              </section>
+            </div>
+          </details>
+        </aside>
+
+        <div class="reader-text">
+          <p id="reader-loading" class="reader-loading" role="status">正在读取资料目录…</p>
+          <section id="reader-error" class="empty-state reader-error" hidden>
+            <h2 id="reader-error-title" tabindex="-1"></h2>
+            <p id="reader-error-text"></p>
+            <button type="button" id="retry-document" class="button primary" hidden>重新读取</button>
+          </section>
+          <article id="markdown-content" class="markdown-content" aria-labelledby="reader-title" data-enter hidden></article>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <span id="readonly-note" class="readonly-label">只读浏览</span>
+    </footer>
+  </div>
+</body>
+</html>

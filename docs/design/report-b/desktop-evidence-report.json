@@ -1,0 +1,32 @@
+[
+  {
+    "file": "page-default-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "default",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-browse-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "browse",
+    "animationWaitMs": 36,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-source-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "source",
+    "animationWaitMs": 37,
+    "issues": [],
+    "lint": []
+  }
+]

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资料库 · Resource Atlas</title>
+  <script src="/ui/ui.js"></script>
+  <link rel="stylesheet" href="/ui/shared.css">
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script type="module" src="/ui/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page">
+    <header class="site-header" id="site-header">
+      <a href="/" class="brand" data-library-link><span class="brand-mark" data-icon="layers"></span>Resource Atlas</a>
+      <nav class="primary-nav" aria-label="主导航"><a id="library-nav" href="/" aria-current="page" data-library-link>资料库</a><a id="trash-nav" href="#trash">回收站</a></nav>
+      <div class="header-tools">
+        <form class="global-search" id="library-search" role="search">
+          <span data-icon="search"></span>
+          <label class="sr-only" for="search">搜索资源名称、摘要、类型或标签</label>
+          <input id="search" type="search" placeholder="搜索名称、摘要或标签" autocomplete="off" spellcheck="false" disabled>
+          <button type="button" id="clear-search" class="icon-button" aria-label="清空关键词" hidden><span data-icon="x"></span></button>
+        </form>
+        <div id="theme-control"></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" data-view="library">
+      <section id="library-view" aria-labelledby="page-title">
+        <h1 id="page-title" class="sr-only">资料库索引</h1>
+        <div class="library-toolbar">
+          <div class="scope-summary"><span>当前范围</span><strong id="results-count" aria-live="polite" tabindex="-1">正在读取目录…</strong><span id="active-filter-note" class="sr-only"></span></div>
+          <div class="filter-actions">
+            <div id="type-control"></div>
+            <button type="button" id="favorite-filter" class="favorite-filter" aria-pressed="false" aria-label="筛选收藏资源" title="只显示已收藏资源" disabled><span data-icon="bookmark"></span><span>收藏</span></button>
+            <button type="button" id="clear-filters" class="text-button" hidden><span data-icon="x"></span>清除筛选</button>
+          </div>
+        </div>
+        <div class="library-spread">
+          <aside class="accent-panel atlas-panel domain-navigation" data-enter aria-labelledby="atlas-title">
+            <div class="panel-kicker"><span id="library-label">资料库 / 总目</span><span class="mono" id="library-total">— RESOURCES</span></div>
+            <h2 id="atlas-title" class="panel-word">ATLAS</h2>
+            <div class="atlas-caption"><span>从领域开始查找</span><span class="mono" id="domain-total">— DOMAINS</span></div>
+            <button type="button" class="all-resources domain-button" data-domain="" aria-pressed="true"><span>浏览全部资源</span><span id="all-count" class="mono">— →</span></button>
+            <details id="domain-guide" open>
+              <summary class="domain-guide-trigger"><span>按领域浏览</span><span id="domain-guide-count" class="mono"></span><span data-icon="chevron"></span></summary>
+              <nav id="domain-buttons" class="chapter-nav" aria-label="按领域浏览"></nav>
+            </details>
+          </aside>
+          <section class="resource-index" data-enter aria-label="资源列表，按最近更新排列">
+            <div class="index-head" aria-hidden="true"><span>序号</span><span>资源</span><span>领域 / 类型</span><span>文档</span><span>更新</span><span class="row-action-heading">收藏</span><span class="row-action-heading">删除</span></div>
+            <ol id="resource-list" class="resource-list" aria-label="资源清单" hidden></ol>
+            <div id="no-results" class="empty-state" hidden><h2 id="no-results-title">没有找到匹配的资源</h2><p id="no-results-detail">换个关键词，或清除当前筛选再看看。</p><button type="button" class="button primary" id="reset-empty">清除筛选</button></div>
+            <div id="catalog-error" class="empty-state" hidden><h2>暂时无法读取资料目录</h2><p id="catalog-error-detail"></p><button type="button" class="button primary" id="retry-catalog">重新读取</button></div>
+          </section>
+        </div>
+        <footer id="list-footer" class="site-footer" hidden>
+          <span class="readonly-label"><span data-icon="bookmark"></span>收藏随资料保存</span>
+          <button type="button" id="refresh-catalog" class="text-button">重新读取目录</button>
+          <nav id="pagination" class="pagination" aria-label="资源分页" hidden><span id="page-range" aria-live="polite"></span><button id="previous-page" type="button" aria-label="上一页">←</button><button id="next-page" type="button" aria-label="下一页">→</button></nav>
+        </footer>
+      </section>
+      <section id="trash-view" aria-labelledby="trash-title" hidden>
+        <div class="page-heading">
+          <h1 id="trash-title" tabindex="-1">回收站</h1>
+          <button type="button" id="refresh-trash" class="text-button">重新读取</button>
+        </div>
+        <nav class="trash-nav" aria-label="回收站导航">
+          <a href="#trash" id="trash-entries-link" aria-current="page">回收条目</a>
+          <a href="#trash=log" id="trash-log-link">操作记录</a>
+        </nav>
+        <p id="trash-summary" role="status" class="trash-summary"></p>
+        <p id="trash-error" role="alert" class="trash-error" hidden></p>
+        <ul id="trash-list" class="trash-list" aria-labelledby="trash-title"></ul>
+      </section>
+      <section id="reader-view" aria-labelledby="reader-title" hidden>
+        <div class="reader-toolbar"><button type="button" id="back-to-library" class="text-button"><span data-icon="left"></span>返回资源列表</button></div>
+        <div class="reader-spread">
+          <header class="reader-intro" data-enter>
+            <div class="reader-context"><span id="reader-domain" class="reader-domain"></span><span id="reader-types" class="tags"></span><span id="reader-status" hidden></span><time id="reader-updated" class="reader-updated mono" hidden></time></div>
+            <h1 id="reader-title" tabindex="-1"></h1>
+            <p id="reader-summary" class="reader-summary" hidden></p>
+            <div class="reader-controls">
+              <div id="document-tabs" class="reader-documents" role="group" aria-label="阅读文件"><button type="button" data-doc="report" id="tab-report" aria-pressed="false">研究报告</button><button type="button" data-doc="brief" id="tab-brief" aria-pressed="false">简报</button></div>
+              <button type="button" id="reader-favorite" class="favorite-filter favorite-toggle" aria-pressed="false"><span data-icon="bookmark"></span><span class="favorite-label">收藏</span></button>
+              <a id="raw-document" class="text-button" target="_blank" rel="noopener" aria-label="查看原文（新标签页）">查看原文<span data-icon="external"></span></a>
+            </div>
+            <p id="reader-favorite-feedback" class="inline-feedback favorite-feedback" role="status" hidden></p>
+          </header>
+          <aside class="reader-rail" data-enter>
+            <details id="reader-guide">
+              <summary class="accent-panel guide-trigger"><span>目录与归档</span><span id="outline-count" class="mono"></span><span class="guide-chevron" data-icon="chevron"></span><span class="panel-word guide-word" aria-hidden="true">READ</span></summary>
+              <div id="guide-content">
+                <nav id="reading-outline" aria-label="文档目录" hidden><div id="document-outline" class="reader-contents"></div></nav>
+                <p id="outline-empty" class="outline-empty" hidden>本篇文档无分节。</p>
+                <section class="reader-archive" aria-labelledby="archive-label">
+                  <h2 id="archive-label">归档路径</h2><code id="document-path"></code>
+                  <button type="button" id="copy-path" class="text-button"><span data-icon="copy"></span>复制路径</button><p id="copy-feedback" class="inline-feedback" role="status"></p>
+                  <a id="obsidian-open" class="text-button" hidden>在 Obsidian 中打开<span data-icon="external"></span></a>
+                  <details id="obsidian-help"><summary>在 Obsidian 中查找</summary><p>尚未配置 Obsidian 库名。已同步资料库时，可按上方归档路径定位文件。</p></details>
+                </section>
+              </div>
+            </details>
+          </aside>
+          <div class="reader-text"><article id="markdown-content" class="markdown-content" aria-live="polite" aria-busy="false" data-enter></article><div id="reader-error" class="empty-state reader-error" hidden><h2 id="reader-error-title">这份文件暂时无法读取</h2><p id="reader-error-detail"></p><button type="button" class="button primary" id="retry-document">重试读取</button></div></div>
+        </div>
+        <footer class="site-footer"><span class="readonly-label"><span data-icon="bookmark"></span>Markdown 与收藏随资料保存</span></footer>
+      </section>
+    </main>
+  </div>
+  <template id="resource-template">
+    <div class="resource-row">
+      <span class="row-number" aria-hidden="true"></span>
+      <div class="resource-copy"><h2 class="resource-title"><a class="resource-link"></a></h2><p class="resource-summary"></p><span class="resource-mobile-status" hidden></span></div>
+      <span class="resource-class"><span class="resource-domain"></span><span class="resource-types"></span></span>
+      <span class="resource-doc"><span class="resource-document"></span><span data-icon="arrow"></span></span>
+      <span class="resource-date"><time></time><span class="resource-unknown-date" hidden>未知</span></span>
+      <button type="button" class="resource-favorite favorite-toggle" aria-pressed="false"><span data-icon="bookmark"></span></button>
+      <button type="button" class="resource-delete" title="删除"><span data-icon="trash"></span></button>
+      <p class="favorite-feedback inline-feedback" role="status" hidden></p>
+    </div>
+  </template>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-resource delete-description">
+    <form id="delete-form">
+      <h2 id="delete-title">将资源移入回收站？</h2>
+      <p id="delete-resource"></p>
+      <p id="delete-description">整份资源档案将从资料库列表移除。成功移入后 30 天内可恢复到原位置。</p>
+      <p id="delete-error" class="trash-error" role="alert" hidden></p>
+      <div class="delete-actions">
+        <button id="cancel-delete" type="button" class="button" autofocus>取消</button>
+        <button id="confirm-delete" type="submit" class="button danger-button">移入回收站</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="trash-notice" class="trash-notice" hidden>
+    <p id="trash-notice-text" role="status"></p>
+    <a href="#trash=log" id="trash-notice-log" class="text-button">查看操作记录</a>
+    <button type="button" id="dismiss-trash-notice" class="icon-button" aria-label="关闭回收站操作提示"><span data-icon="x"></span></button>
+  </div>
+  <p id="favorite-status" class="sr-only" role="status"></p>
+  <noscript><p class="no-script">启用 JavaScript 后可以查找资源和阅读 Markdown。</p></noscript>
+</body>
+</html>

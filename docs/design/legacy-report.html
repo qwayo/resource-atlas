@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>__ATLAS_TITLE__</title>
+<style>
+    :root {
+      --canvas: #f7f7f6;
+      --surface: #ffffff;
+      --surface-soft: #f0f0ee;
+      --ink: #202020;
+      --muted: #666662;
+      --line: #dededb;
+      --selected: #242424;
+      --on-selected: #ffffff;
+      --on-selected-muted: #d1d1cd;
+      --focus: #555550;
+      --font-body: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      --font-code: "Consolas", "SFMono-Regular", "Liberation Mono", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      --text-small: 12px;
+      --text-label: 13px;
+      --text-body: 15px;
+      --radius: 12px;
+      --radius-small: 7px;
+      --space-unit: 4px;
+      --motion-fast: 160ms;
+      --motion-ease: cubic-bezier(.2,.75,.25,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, summary { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    button, summary, a { touch-action: manipulation; }
+    button:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 4px;
+    }
+    button { color: inherit; }
+    svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .svg-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: fixed; top: 12px; left: 16px; z-index: 10; transform: translateY(-180%);
+      padding: 10px 16px; background: var(--selected); color: var(--on-selected); border-radius: var(--radius-small);
+    }
+    .skip-link:focus { transform: none; }
+    .page-width { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
+    .topbar { height: 56px; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 650; letter-spacing: .025em; }
+    .brand svg { width: 22px; height: 22px; stroke-width: 1.6; }
+    .document-kind { color: var(--muted); font-size: var(--text-label); }
+    main { padding-block: 32px 40px; }
+    .resource-identity { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 36px; }
+    .identity-main { display: flex; align-items: center; gap: 20px; min-width: 0; }
+    .resource-mark { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); flex: none; }
+    .resource-mark svg { width: 34px; height: 34px; stroke-width: 1.45; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-family: var(--font-code); font-size: 32px; line-height: 1.2; letter-spacing: -.055em; font-weight: 650; }
+    .resource-summary { margin-top: 10px; color: var(--muted); line-height: 1.6; }
+    .metadata { display: grid; grid-template-columns: repeat(4,auto); margin: 0; gap: 0; }
+    .metadata > div { padding-inline: 22px; border-left: 1px solid var(--line); }
+    .metadata > div:first-child { border: 0; padding-left: 0; }
+    .metadata > div:last-child { padding-right: 0; }
+    .metadata dt { color: var(--muted); font-size: var(--text-small); margin-bottom: 6px; }
+    .metadata dd { margin: 0; font-size: 14px; white-space: nowrap; }
+    .type-value { font-family: var(--font-code); font-size: 13px; }
+    .favorite-value { display: flex; align-items: center; gap: 6px; }
+    .favorite-value svg { width: 15px; height: 15px; fill: currentColor; stroke-width: 1; }
+    .analogy {
+      display: flex; align-items: baseline; gap: 18px; margin-top: 26px;
+      padding: 15px 20px; border-radius: var(--radius-small); background: var(--surface-soft);
+    }
+    .analogy-label { font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
+    .analogy p { color: #4e4e4b; font-size: 14px; }
+    .analogy code { font-family: var(--font-code); color: var(--ink); font-size: .95em; }
+    .report-grid { display: grid; grid-template-columns: minmax(332px,.335fr) minmax(0,.665fr); align-items: start; gap: 24px; margin-top: 28px; }
+    .directory-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding-bottom: 8px; min-width: 0; }
+    .directory-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 20px 17px; }
+    .directory-header h2 { font-size: 16px; font-weight: 650; }
+    .directory-total { font-size: var(--text-small); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .directory-list { list-style: none; padding: 0 7px; margin: 0; }
+    .directory-entry { margin: 0; padding: 0; position: relative; }
+    .directory-entry + .directory-entry::before { content: ""; position: absolute; top: 0; left: 13px; right: 13px; height: 1px; background: var(--line); }
+    .directory-entry:has(.directory-button[aria-pressed="true"])::before,
+    .directory-entry:has(.directory-button[aria-pressed="true"]) + .directory-entry::before { visibility: hidden; }
+    .directory-button {
+      position: relative; display: grid; grid-template-columns: 25px minmax(0,1fr) 16px;
+      align-items: center; width: 100%; min-height: 88px; gap: 13px; margin: 0;
+      border: 0; border-radius: var(--radius-small); padding: 16px 13px;
+      background: transparent; text-align: left; cursor: pointer;
+      transition: background var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+      scroll-margin-top: 20px;
+    }
+    .directory-button:hover { background: var(--surface-soft); }
+    .directory-button[aria-pressed="true"] { background: var(--selected); color: var(--on-selected); }
+    .directory-button:active { background: #e7e7e4; }
+    .directory-button[aria-pressed="true"]:active { background: #151515; }
+    .directory-button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
+    .directory-button > svg { width: 25px; height: 25px; }
+    .directory-copy { min-width: 0; }
+    .directory-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .directory-name { font-family: var(--font-code); font-size: 17px; line-height: 1.3; font-weight: 650; letter-spacing: -.025em; }
+    .directory-size { font-family: var(--font-code); font-size: var(--text-small); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .directory-purpose { display: block; margin-top: 6px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+    .directory-button[aria-pressed="true"] .directory-size,
+    .directory-button[aria-pressed="true"] .directory-purpose { color: var(--on-selected-muted); }
+    .directory-button .row-arrow { width: 16px; height: 16px; color: var(--muted); transition: transform var(--motion-fast) var(--motion-ease); }
+    .directory-button[aria-pressed="true"] .row-arrow { color: var(--on-selected); transform: translateX(2px); }
+    .directory-hint { padding: 13px 20px 10px; margin-top: 6px; color: var(--muted); font-size: var(--text-small); }
+    .desktop-details { min-width: 0; }
+    .detail-panel { border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; background: var(--surface); min-width: 0; }
+    .detail-header { display: flex; align-items: center; gap: 18px; min-height: 108px; padding: 22px 26px; color: var(--on-selected); background: var(--selected); }
+    .detail-icon { width: 42px; height: 42px; display: grid; place-items: center; }
+    .detail-icon svg { width: 35px; height: 35px; stroke-width: 1.4; }
+    .detail-heading { flex: 1; min-width: 0; }
+    .detail-overline { font-size: var(--text-small); color: var(--on-selected-muted); margin-bottom: 3px; letter-spacing: .04em; }
+    #detail-title { font-family: var(--font-code); font-size: 29px; font-weight: 600; line-height: 1.3; letter-spacing: -.04em; }
+    .detail-size { font-family: var(--font-code); font-size: var(--text-label); color: var(--on-selected-muted); white-space: nowrap; align-self: center; }
+    .detail-content { padding: 24px 26px 22px; }
+    .detail-content h3 { font-size: 15px; line-height: 1.5; font-weight: 650; }
+    #detail-description { margin-top: 8px; line-height: 1.75; color: #4e4e4b; }
+    .usecase { display: flex; align-items: baseline; gap: 16px; margin-top: 20px; padding: 13px 16px; border-radius: var(--radius-small); background: var(--canvas); }
+    .usecase-label { font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
+    #detail-usecase { font-size: 14px; color: #555551; line-height: 1.65; }
+    .evidence { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .evidence-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+    .evidence-heading span { color: var(--muted); font-size: var(--text-small); }
+    .source-item { border-bottom: 1px solid var(--line); }
+    .source-item:last-child { border-bottom: 0; }
+    .source-item summary { display: grid; grid-template-columns: 24px minmax(0,1fr) 16px; align-items: center; gap: 12px; padding: 13px 0; cursor: pointer; list-style: none; }
+    .source-item summary::-webkit-details-marker { display: none; }
+    .source-number { display: grid; place-items: center; height: 23px; width: 23px; border: 1px solid #c9c9c5; border-radius: 50%; font-size: 11px; font-family: var(--font-code); color: var(--muted); }
+    .source-titleline { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+    .source-name { font-family: var(--font-code); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+    .source-caption { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    .source-item summary .source-chevron { width: 16px; height: 16px; color: var(--muted); transition: transform var(--motion-fast) var(--motion-ease); }
+    .source-item[open] summary .source-chevron { transform: rotate(90deg); }
+    .source-item summary:hover .source-name { text-decoration: underline; text-underline-offset: 3px; }
+    .source-body { padding: 0 28px 15px 36px; font-size: 14px; line-height: 1.75; color: #555551; }
+    .source-kind { display: block; margin-top: 9px; color: var(--muted); font-size: var(--text-small); }
+    .back-to-directory { display: none; }
+    .inline-slot { display: none; }
+    .no-script { margin: 20px 0; padding: 16px; border: 1px solid var(--line); background: var(--surface); }
+    @media (max-width: 1150px) {
+      .resource-identity { grid-template-columns: 1fr; gap: 23px; }
+      .metadata { justify-content: start; margin-left: 84px; }
+      .metadata > div { padding-inline: 26px; }
+    }
+    @media (max-width: 1000px) {
+      .page-width { width: calc(100% - 48px); }
+      .report-grid { grid-template-columns: minmax(300px,.38fr) minmax(0,.62fr); gap: 20px; }
+      .directory-heading { gap: 6px; }
+      .directory-button { grid-template-columns: 22px minmax(0,1fr) 14px; gap: 10px; }
+      .directory-button > svg { width: 22px; }
+      .detail-header, .detail-content { padding-inline: 22px; }
+      .source-titleline { display: block; }
+      .source-caption { display: block; margin-top: 2px; }
+      .usecase { display: block; }
+      #detail-usecase { margin-top: 5px; }
+    }
+    @media (max-width: 800px) {
+      .page-width { width: calc(100% - 40px); }
+      .topbar { height: 50px; }
+      .brand { font-size: 13px; gap: 8px; }
+      .brand svg { width: 20px; height: 20px; }
+      .document-kind { font-size: 12px; }
+      main { padding-top: 24px; }
+      .resource-identity { gap: 21px; }
+      .identity-main { gap: 14px; align-items: flex-start; }
+      .resource-mark { width: 44px; height: 44px; border-radius: 10px; }
+      .resource-mark svg { width: 26px; height: 26px; }
+      h1 { font-size: 27px; padding-top: 3px; }
+      .resource-summary { margin-top: 8px; font-size: 14px; line-height: 1.65; }
+      .metadata { grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; margin: 0; row-gap: 15px; }
+      .metadata > div, .metadata > div:first-child, .metadata > div:last-child { padding: 0 0 0 14px; border-left: 1px solid var(--line); }
+      .metadata dt { margin-bottom: 3px; }
+      .metadata dd { font-size: 13px; }
+      .analogy { margin-top: 21px; padding: 13px 15px; gap: 6px; display: block; }
+      .analogy p { margin-top: 5px; font-size: 13px; line-height: 1.7; }
+      .analogy-label { font-size: 12px; }
+      .report-grid { display: block; margin-top: 25px; }
+      .directory-panel { padding-bottom: 4px; }
+      .directory-header { padding: 18px 16px 14px; }
+      .directory-header h2 { font-size: 15px; }
+      .directory-list { padding-inline: 6px; }
+      .directory-button { min-height: 86px; padding: 16px 12px; grid-template-columns: 23px minmax(0,1fr) 16px; gap: 12px; }
+      .directory-name { font-size: 17px; }
+      .directory-purpose { font-size: 13px; }
+      .directory-button[aria-pressed="true"] .row-arrow { transform: rotate(90deg); }
+      .directory-button[aria-pressed="true"] { border-radius: var(--radius-small) var(--radius-small) 0 0; }
+      .directory-hint { display: none; }
+      .desktop-details { display: none; }
+      .inline-slot:not(:empty) { display: block; padding-bottom: 10px; }
+      .detail-panel { border-radius: 0 0 var(--radius-small) var(--radius-small); border-color: #cfcfcb; overflow: visible; }
+      .detail-header {
+        position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+      }
+      .detail-icon { display: none; }
+      .detail-overline { color: var(--muted); font-size: 11px; margin: 0; }
+      #detail-title { font-size: 20px; line-height: 1.4; }
+      .detail-size { color: var(--muted); font-size: 12px; }
+      .detail-content { padding: 18px 16px 16px; }
+      .detail-content h3 { font-size: 14px; }
+      #detail-description { font-size: 14px; line-height: 1.75; }
+      .usecase { margin-top: 16px; padding: 12px; }
+      .usecase-label { font-size: 12px; }
+      #detail-usecase { font-size: 13px; }
+      .evidence { margin-top: 20px; padding-top: 16px; }
+      .evidence-heading { gap: 8px; }
+      .source-item summary { gap: 10px; grid-template-columns: 22px minmax(0,1fr) 14px; padding-block: 13px; }
+      .source-titleline { display: block; }
+      .source-name { font-size: 13px; }
+      .source-caption { font-size: 12px; }
+      .source-body { padding-inline: 32px 8px; font-size: 13px; }
+      .back-to-directory {
+        display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%;
+        margin-top: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius-small);
+        background: var(--surface); color: var(--muted); font-size: 13px; cursor: pointer;
+      }
+      .back-to-directory svg { width: 15px; height: 15px; transform: rotate(-90deg); }
+      .back-to-directory:hover { color: var(--ink); background: var(--surface-soft); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+    }
+  
+    [hidden] { display: none !important; }
+    h1, .directory-name { overflow-wrap: anywhere; }
+    .directory-name { min-width: 0; }
+    .metadata { width: 470px; grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .metadata > div { padding-inline: 16px; min-width: 0; }
+    .metadata dd { white-space: normal; overflow-wrap: anywhere; line-height: 1.6; }
+    #metadata-source { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .metadata a, .source-location a, .origin-location a { color: var(--ink); text-underline-offset: 3px; }
+    .type-token { display: inline-block; white-space: nowrap; }
+    .favorite-value[data-favorite="false"] svg { fill: none; }
+    .directory-purpose, #detail-description, #detail-usecase { white-space: pre-line; overflow-wrap: anywhere; }
+    .empty-state { padding: 24px 20px; color: var(--muted); }
+    .source-location { display: block; margin-top: 10px; overflow-wrap: anywhere; font-size: 13px; }
+    .size-note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+    .tool-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+    .schema-box { padding: 16px; background: var(--canvas); border-radius: var(--radius-small); min-width: 0; }
+    .schema-box h3 { margin-bottom: 10px; }
+    .schema-value { margin: 0; font-family: var(--font-code); font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .effect-figure { margin: 0 0 22px; }
+    .effect-image { width: 100%; max-height: 330px; object-fit: contain; display: block; background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius-small); }
+    .effect-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 10px; color: var(--muted); font-size: 13px; }
+    .image-placeholder { padding: 12px 16px; border: 1px solid var(--line); background: var(--canvas); border-radius: var(--radius-small); color: var(--muted); font-size: 13px; }
+    .prompt-section { margin-bottom: 22px; }
+    .prompt-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .prompt-model { font-size: 12px; color: var(--muted); }
+    .prompt-text { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--canvas); font: 14px/1.8 var(--font-body); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+    .context-section { margin-top: 30px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+    .context-block { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); min-width: 0; }
+    .context-block h2 { font-size: 16px; margin-bottom: 12px; }
+    .plain-list { padding-left: 18px; margin: 0; color: #555551; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+    .plain-list li + li { margin-top: 6px; }
+    .sources-index { margin-top: 28px; padding: 24px 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .sources-index h2 { font-size: 17px; }
+    .sources-index-intro { font-size: 13px; color: var(--muted); margin-top: 5px; margin-bottom: 12px; }
+    .origin-location { font-size: 13px; color: var(--muted); margin-bottom: 16px; overflow-wrap: anywhere; }
+    @media (max-width: 1150px) { .metadata { width: min(600px, calc(100% - 84px)); } }
+    @media (max-width: 800px) {
+      .metadata { width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .tool-fields, .context-section { grid-template-columns: 1fr; }
+      .context-section { gap: 16px; margin-top: 22px; }
+      .context-block, .sources-index { padding: 18px; }
+      .effect-image { max-height: 280px; }
+    }
+</style>
+</head>
+<body>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="m3 12 9 4 9-4M3 17l9 4 9-4"/></symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 5.5h6l2 2H21v12H3Z"/></symbol>
+      <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+      <symbol id="icon-document" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v5h4M9 12h6M9 16h6"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    </defs>
+  </svg>
+
+<a class="skip-link" href="#directory-list">跳到内容清单</a>
+<header class="topbar"><div class="topbar-inner page-width"><div class="brand"><svg aria-hidden="true"><use href="#icon-layers"/></svg><span>Resource Atlas</span></div><span id="document-kind" class="document-kind">资源研究报告</span></div></header>
+<main class="page-width">
+<section class="resource-identity" aria-labelledby="resource-title">
+  <div class="identity-main"><div class="resource-mark"><svg aria-hidden="true"><use href="#icon-layers"/></svg></div><div><h1 id="resource-title"></h1><p id="resource-summary" class="resource-summary"></p></div></div>
+  <dl class="metadata" aria-label="资源属性">
+    <div><dt>领域</dt><dd id="metadata-domain"></dd></div>
+    <div><dt>类型</dt><dd id="metadata-types" class="type-value"></dd></div>
+    <div><dt>来源</dt><dd id="metadata-source" aria-describedby="metadata-source-full"></dd><span id="metadata-source-full" class="visually-hidden"></span></div>
+    <div><dt>收藏</dt><dd id="metadata-favorite" class="favorite-value"><svg aria-hidden="true"><use href="#icon-star"/></svg><span></span></dd></div>
+  </dl>
+</section>
+<aside id="analogy" class="analogy" aria-label="通俗类比"><span class="analogy-label">换个说法</span><p></p></aside>
+<section class="report-grid" aria-label="内容与能力">
+  <div class="directory-panel">
+    <div class="directory-header"><h2 id="items-heading"></h2><span id="items-total" class="directory-total"></span></div>
+    <ul id="directory-list" class="directory-list" aria-label="选择内容条目" tabindex="-1"></ul>
+    <p class="directory-hint">选择条目，阅读用途与依据。</p>
+  </div>
+  <div id="desktop-details" class="desktop-details">
+    <article id="directory-details" class="detail-panel" aria-labelledby="detail-title">
+      <header class="detail-header"><div class="detail-icon"><svg aria-hidden="true"><use id="detail-icon-use" href="#icon-folder"/></svg></div><div class="detail-heading"><p id="detail-overline" class="detail-overline"></p><h2 id="detail-title"></h2></div><span id="detail-size" class="detail-size"></span></header>
+      <div class="detail-content">
+        <figure id="effect-figure" class="effect-figure" hidden><div id="effect-image-host"></div><p id="image-placeholder" class="image-placeholder" hidden></p><figcaption id="effect-caption" class="effect-caption"><span id="effect-model"></span><span id="effect-label"></span></figcaption></figure>
+        <section id="prompt-section" class="prompt-section" aria-labelledby="prompt-heading" hidden><div class="prompt-heading"><h3 id="prompt-heading">提示词原文</h3><span id="prompt-model" class="prompt-model" hidden></span></div><pre id="prompt-text" class="prompt-text"></pre></section>
+        <section aria-labelledby="purpose-heading"><h3 id="purpose-heading">用途说明</h3><p id="detail-description"></p><p id="detail-size-note" class="size-note" hidden></p>
+          <div id="item-usecase" class="usecase"><span class="usecase-label">何时有用</span><p id="detail-usecase"></p></div>
+          <div id="tool-fields" class="tool-fields" hidden><section class="schema-box"><h3>输入</h3><pre id="tool-inputs" class="schema-value"></pre></section><section class="schema-box"><h3>输出</h3><pre id="tool-outputs" class="schema-value"></pre></section></div>
+        </section>
+        <section class="evidence" aria-labelledby="evidence-heading"><div class="evidence-heading"><h3 id="evidence-heading">结论从哪里来</h3><span id="source-count"></span></div><div id="source-list"></div></section>
+        <button type="button" class="back-to-directory" id="back-to-directory"><svg aria-hidden="true"><use href="#icon-chevron"/></svg>返回清单</button>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="context-section" aria-label="使用前提与边界"><section class="context-block"><h2>适用场景</h2><ul id="general-use-when" class="plain-list"></ul></section><section class="context-block"><h2>使用前提</h2><ul id="prerequisites" class="plain-list"></ul></section><section class="context-block"><h2>局限与待验证</h2><ul id="limitations" class="plain-list"></ul></section></section>
+<section class="sources-index" aria-labelledby="sources-index-title"><h2 id="sources-index-title">来源索引</h2><p class="sources-index-intro">来源与具体判断通过条目中的引用关联。</p><div id="origin-locations" class="origin-location"></div><div id="all-sources"></div></section>
+<p id="selection-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+<noscript><p class="no-script">启用浏览器 JavaScript 后可阅读报告条目与依据。本报告不需要联网加载研究数据。</p></noscript>
+</main>
+  <template id="directory-template">
+    <li class="directory-entry">
+      <button type="button" class="directory-button" aria-pressed="false" aria-controls="directory-details">
+        <svg aria-hidden="true"><use href="#icon-folder"/></svg>
+        <span class="directory-copy">
+          <span class="directory-heading"><span class="directory-name"></span><span class="directory-size"></span></span>
+          <span class="directory-purpose"></span>
+        </span>
+        <svg class="row-arrow" aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+      <div class="inline-slot"></div>
+    </li>
+  </template>
+  <template id="source-template">
+    <details class="source-item">
+      <summary>
+        <span class="source-number"></span>
+        <span class="source-titleline"><span class="source-name"></span><span class="source-caption"></span></span>
+        <svg class="source-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </summary>
+      <div class="source-body"><p class="source-note"></p><span class="source-kind"></span></div>
+    </details>
+  </template>
+
+<script id="atlas-data" type="application/json">__ATLAS_PAYLOAD__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("atlas-data").textContent);
+const byId = function (id) { return document.getElementById(id); };
+function text(id, value) { byId(id).textContent = value; }
+function safeLink(container, label, url) {
+  container.replaceChildren();
+  let valid = false;
+  if (url) { try { const parsed = new URL(url); valid = ["http:", "https:"].includes(parsed.protocol) && !parsed.username && !parsed.password; } catch (_) {} }
+  if (valid) {
+    const link = document.createElement("a"); link.textContent = label; link.href = url;
+    link.target = "_blank"; link.rel = "noopener noreferrer"; container.appendChild(link);
+  } else { container.textContent = label; }
+}
+function listText(id, values, fallback) {
+  const node = byId(id); node.replaceChildren();
+  (values.length ? values : [fallback]).forEach(function (value) { const li = document.createElement("li"); li.textContent = value; node.appendChild(li); });
+}
+function structured(value) { return value === null || value === undefined ? "待补充" : typeof value === "string" ? value : JSON.stringify(value, null, 2); }
+text("resource-title", data.metadata.title);
+text("resource-summary", data.summary);
+text("metadata-domain", data.metadata.domain);
+if (data.metadata.types.length) data.metadata.types.forEach(function (type, index) { const token = document.createElement("span"); token.className = "type-token"; token.textContent = (index ? "· " : "") + type; byId("metadata-types").appendChild(token); if (index < data.metadata.types.length - 1) byId("metadata-types").appendChild(document.createTextNode(" ")); });
+else text("metadata-types", "类型待补充");
+safeLink(byId("metadata-source"), data.metadata.source_label, data.metadata.source_url);
+const sourceDescription = data.metadata.source_description || data.metadata.source_locations.map(function (location) { return location.text; }).join("\n");
+byId("metadata-source").title = sourceDescription; text("metadata-source-full", "完整来源：" + sourceDescription);
+const sourceLink = byId("metadata-source").querySelector("a");
+if (sourceLink) sourceLink.setAttribute("aria-describedby", "metadata-source-full");
+byId("metadata-favorite").dataset.favorite = String(data.metadata.favorite);
+byId("metadata-favorite").querySelector("span").textContent = data.metadata.favorite_label;
+if (data.status === "partial") text("document-kind", "资源研究报告 · 待补全");
+byId("analogy").hidden = !data.analogy;
+byId("analogy").querySelector("p").textContent = data.analogy;
+text("items-heading", data.items_heading);
+text("items-total", data.items_total);
+listText("general-use-when", data.use_when, "适用场景待补充。");
+listText("prerequisites", data.prerequisites, "使用前提待补充。");
+listText("limitations", data.limitations, "局限与验证范围待补充。");
+data.metadata.source_locations.forEach(function (location) {
+  const row = document.createElement("div"); const label = document.createElement("span");
+  label.textContent = "资源来源："; row.appendChild(label); const content = document.createElement("span");
+  safeLink(content, location.text, location.url); row.appendChild(content); byId("origin-locations").appendChild(row);
+});
+const sourceMap = new Map();
+data.sources.forEach(function (source) { if (!sourceMap.has(source.id)) sourceMap.set(source.id, source); });
+function sourceElement(source, index) {
+  const element = byId("source-template").content.firstElementChild.cloneNode(true);
+  element.dataset.sourceId = source.id;
+  element.querySelector(".source-number").textContent = String(index + 1).padStart(2, "0");
+  element.querySelector(".source-name").textContent = source.label;
+  element.querySelector(".source-caption").textContent = source.id;
+  element.querySelector(".source-note").textContent = source.note;
+  element.querySelector(".source-kind").textContent = source.kind + " · " + source.observed_at;
+  const location = document.createElement("span"); location.className = "source-location";
+  safeLink(location, source.location, source.url); element.querySelector(".source-body").appendChild(location);
+  return element;
+}
+data.sources.forEach(function (source, index) { byId("all-sources").appendChild(sourceElement(source, index)); });
+if (!data.sources.length) byId("all-sources").textContent = "来源记录待补充。";
+const items = data.items;
+const list = byId("directory-list");
+const panel = byId("directory-details");
+const desktopSlot = byId("desktop-details");
+const narrow = window.matchMedia("(max-width: 800px)");
+let selectedIndex = -1;
+items.forEach(function (item, index) {
+  const entry = byId("directory-template").content.firstElementChild.cloneNode(true);
+  entry.dataset.itemIndex = String(index);
+  const button = entry.querySelector("button");
+  button.id = "item-" + index; button.dataset.itemId = item.id;
+  entry.querySelector(".directory-name").textContent = item.name;
+  entry.querySelector(".directory-size").textContent = item.kind === "directory" ? item.size_label : item.kind_label;
+  entry.querySelector(".directory-purpose").textContent = item.summary;
+  entry.querySelector("svg use").setAttribute("href", "#icon-" + item.icon);
+  button.addEventListener("click", function () { button.focus({ preventScroll: true }); selectItem(index, true); });
+  button.addEventListener("keydown", function (event) {
+    let next;
+    if (event.key === "ArrowDown") next = (index + 1) % items.length;
+    if (event.key === "ArrowUp") next = (index - 1 + items.length) % items.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = items.length - 1;
+    if (next === undefined) return;
+    event.preventDefault(); byId("item-" + next).focus({ preventScroll: true }); selectItem(next, true);
+  });
+  list.appendChild(entry);
+});
+function placeDetails() {
+  if (selectedIndex < 0) return;
+  const button = byId("item-" + selectedIndex);
+  const target = narrow.matches ? button.parentElement.querySelector(".inline-slot") : desktopSlot;
+  if (panel.parentElement !== target) target.appendChild(panel);
+  list.querySelectorAll(".directory-button").forEach(function (node, index) {
+    if (narrow.matches) node.setAttribute("aria-expanded", String(index === selectedIndex));
+    else node.removeAttribute("aria-expanded");
+  });
+}
+function selectItem(index, fromUser) {
+  if (!items[index]) return;
+  const item = items[index]; const changed = selectedIndex !== index; selectedIndex = index;
+  list.querySelectorAll(".directory-button").forEach(function (button, buttonIndex) { button.setAttribute("aria-pressed", String(index === buttonIndex)); });
+  panel.dataset.activeItem = item.id; panel.dataset.activeIndex = String(index); panel.dataset.itemKind = item.kind;
+  if (changed) {
+    text("detail-overline", String(index + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0") + " · " + item.kind_label);
+    text("detail-title", item.name); text("detail-size", item.kind === "directory" ? item.size_label : item.kind_label);
+    byId("detail-icon-use").setAttribute("href", "#icon-" + item.icon);
+    text("purpose-heading", item.kind === "point" ? "内容说明" : "用途说明");
+    text("detail-description", item.description); text("detail-usecase", item.use_when);
+    byId("purpose-heading").hidden = !item.description; byId("detail-description").hidden = !item.description;
+    byId("item-usecase").hidden = !item.use_when;
+    const promptText = typeof item.prompt === "string" ? item.prompt : "";
+    byId("prompt-section").hidden = !promptText.trim(); text("prompt-text", promptText);
+    byId("prompt-model").hidden = item.kind === "image" || item.model === "模型未知";
+    text("prompt-model", "模型：" + item.model);
+    byId("detail-size-note").hidden = item.kind !== "directory" || !item.size_note;
+    text("detail-size-note", item.size_note);
+    byId("tool-fields").hidden = item.kind !== "tool";
+    text("tool-inputs", structured(item.inputs)); text("tool-outputs", structured(item.outputs));
+    byId("effect-figure").hidden = item.kind !== "image";
+    const imageHost = byId("effect-image-host"); imageHost.replaceChildren();
+    const placeholder = byId("image-placeholder"); placeholder.hidden = true;
+    byId("effect-caption").hidden = false;
+    if (item.kind === "image") {
+      text("effect-model", "模型：" + (item.model === "模型未知" ? "未知" : item.model)); text("effect-label", item.name);
+      if (item.image) {
+        const img = document.createElement("img"); img.id = "effect-image"; img.className = "effect-image"; img.alt = item.summary;
+        img.onerror = function () { img.remove(); placeholder.textContent = "图片无法加载，请核对包内素材位置。"; placeholder.hidden = false; };
+        img.src = item.image; imageHost.appendChild(img);
+      } else { placeholder.textContent = item.image_note + " " + (item.model === "模型未知" ? "模型未知。" : "模型：" + item.model); placeholder.hidden = false; byId("effect-caption").hidden = true; }
+    }
+    const sources = byId("source-list"); sources.replaceChildren();
+    const uniqueIds = Array.from(new Set(item.source_ids));
+    uniqueIds.forEach(function (id, sourceIndex) {
+      const source = sourceMap.get(id) || { id: id, label: "来源记录待补充", note: "此条目引用了尚未提供的来源记录。", kind: "待补充", observed_at: "观测日期待补充", location: "来源位置待补充", url: null };
+      sources.appendChild(sourceElement(source, sourceIndex));
+    });
+    text("source-count", uniqueIds.length ? uniqueIds.length + " 条引用 · 点击展开" : "尚未关联来源");
+    if (!uniqueIds.length) { const empty = document.createElement("p"); empty.className = "size-note"; empty.textContent = "该条目的判断依据待补充，可在下方查看已有来源记录。"; sources.appendChild(empty); }
+    if (fromUser) text("selection-status", "已选择 " + item.name + "，显示对应内容与来源引用。");
+  }
+  placeDetails();
+  if (fromUser && narrow.matches) byId("item-" + index).scrollIntoView({ block: "start", behavior: "auto" });
+}
+narrow.addEventListener("change", placeDetails);
+byId("back-to-directory").addEventListener("click", function () {
+  const button = byId("item-" + selectedIndex);
+  if (button) { button.focus({ preventScroll: true }); button.scrollIntoView({ block: "start", behavior: "auto" }); }
+});
+if (items.length) selectItem(0, false);
+else {
+  panel.hidden = true;
+  const empty = document.createElement("li"); empty.className = "empty-state"; empty.textContent = "内容条目尚待整理。"; list.appendChild(empty);
+  document.querySelector(".directory-hint").hidden = true;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "page-default.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "default",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-mobile-tab.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "mobile-tab",
+    "animationWaitMs": 68,
+    "issues": [],
+    "lint": []
+  }
+]

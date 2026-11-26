@@ -1,0 +1,90 @@
+[
+  {
+    "file": "directory-1440x900.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\directory\\directory.html",
+    "name": "directory",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "directory-390x844.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\directory\\directory.html",
+    "name": "directory",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "tools-1440x900.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\tools\\tools.html",
+    "name": "tools",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "tools-390x844.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\tools\\tools.html",
+    "name": "tools",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "prompt-1440x900.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\prompt\\prompt.html",
+    "name": "prompt",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "prompt-390x844.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\prompt\\prompt.html",
+    "name": "prompt",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "setup-1440x900.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\setup\\setup.html",
+    "name": "setup",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "setup-390x844.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\setup\\setup.html",
+    "name": "setup",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  }
+]

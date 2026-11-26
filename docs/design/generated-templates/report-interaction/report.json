@@ -1,0 +1,50 @@
+[
+  {
+    "file": "directory-browse-1440x900.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\directory\\directory.html",
+    "name": "directory",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "browse",
+    "animationWaitMs": 42,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "directory-browse-390x844.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\directory\\directory.html",
+    "name": "directory",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "browse",
+    "animationWaitMs": 40,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "tools-browse-1440x900.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\tools\\tools.html",
+    "name": "tools",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "browse",
+    "animationWaitMs": 31,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "tools-browse-390x844.png",
+    "target": "E:\\Agent\\Temp\\resource-atlas\\implementation\\render\\fixtures\\tools\\tools.html",
+    "name": "tools",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "browse",
+    "animationWaitMs": 33,
+    "issues": [],
+    "lint": []
+  }
+]

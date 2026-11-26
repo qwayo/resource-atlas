@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
+  <title id="title">Resource Atlas：研究、归档、阅读</title>
+  <desc id="desc">Agent 研究网址或本地资料，按主要领域保存资源档案，再从共享网页或 Markdown 中阅读。每个资源保留一份实体。</desc>
+  <rect width="1200" height="240" rx="12" fill="#f7f7f6"/>
+  <g fill="#202020" font-family="Segoe UI, Microsoft YaHei UI, Microsoft YaHei, sans-serif">
+    <g id="research" transform="translate(56 44)">
+      <text y="22" fill="#666662" font-family="Consolas, monospace" font-size="24">01 / AGENT</text>
+      <text y="101" font-size="64" font-weight="650">研究</text>
+      <path d="M228 40h40v52h-40z M238 54h20 M238 65h20 M238 76h12" fill="none" stroke="#666662" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text y="152" font-size="32" fill="#666662">链接 · 本地资料</text>
+    </g>
+    <g id="archive" transform="translate(456 44)">
+      <text y="22" fill="#666662" font-family="Consolas, monospace" font-size="24">02 / FILES</text>
+      <text y="101" font-size="64" font-weight="650">归档</text>
+      <path d="m244 42 26 13-26 13-26-13 26-13z M218 68l26 13 26-13 M218 81l26 13 26-13" fill="none" stroke="#666662" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text y="152" font-size="32" fill="#666662">领域 / 资源</text>
+    </g>
+    <g id="read" transform="translate(856 44)">
+      <text y="22" fill="#666662" font-family="Consolas, monospace" font-size="24">03 / LIBRARY</text>
+      <text y="101" font-size="64" font-weight="650">阅读</text>
+      <path d="M216 45h56v46h-56z M216 57h56 M231 57v34" fill="none" stroke="#666662" stroke-width="3" stroke-linejoin="round"/>
+      <text y="152" font-size="32" fill="#666662">网页 · Markdown</text>
+    </g>
+  </g>
+  <g id="sequence" fill="none" stroke="#666662" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M362 122h42m-10-10 10 10-10 10"/>
+    <path d="M762 122h42m-10-10 10 10-10 10"/>
+  </g>
+</svg>

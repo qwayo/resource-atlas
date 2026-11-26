@@ -1,0 +1,22 @@
+[
+  {
+    "file": "page-review-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "review",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-review-390x844.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "review",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  }
+]

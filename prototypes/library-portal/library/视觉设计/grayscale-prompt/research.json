@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "summary": "用灰阶和比例先确定信息层级，再进入颜色与细节。",
+  "use_when": [
+    "页面内容已确定，但仍需要比较各区块的视觉分量。"
+  ],
+  "status": "partial",
+  "sources": []
+}

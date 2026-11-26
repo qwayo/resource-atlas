@@ -1,0 +1,61 @@
+schema_version: 1
+library_name: Resource Atlas
+domains: []
+types:
+  - Skill
+  - MCP
+  - CLI
+  - 应用
+  - 组件库
+  - 扩展
+  - 在线服务
+  - API
+  - 文章
+  - 文档
+  - 论文
+  - 提示词
+  - 素材
+  - 数据集
+  - 工作流
+  - 其他
+collections_dir: collections
+tools:
+  read_web:
+    preferred: host-web
+    fallback: [defuddle, browser]
+  search:
+    preferred: host-search
+    fallback: []
+  repository:
+    preferred: github-connector
+    fallback: [host-web]
+  local_document:
+    preferred: local-reader
+    fallback: [pdf, documents]
+  save_asset:
+    preferred: host-download
+    fallback: []
+  image_generation:
+    preferred: host-imagegen
+    fallback: []
+    authorized: false
+    model: null
+    budget: null
+research:
+  default_depth: standard
+  article_mode: light
+  directory_depth: 2
+  max_scan_files: 100000
+git:
+  enabled: true
+  auto_commit: false
+storage:
+  temp_root: null
+  recycle_root: null
+views:
+  markdown: true
+  obsidian: true
+viewer:
+  port: 9350
+  page_size: 50
+  obsidian_vault: null

@@ -1,0 +1,42 @@
+[
+  {
+    "file": "page-bounded-page-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "bounded-page",
+    "animationWaitMs": 32,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-scale-search-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "scale-search",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-bounded-page-390x844.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "bounded-page",
+    "animationWaitMs": 36,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-scale-search-390x844.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "scale-search",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  }
+]

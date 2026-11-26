@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>计划核对 · Resource Atlas</title>
+  <script src="./boot.js"></script>
+  <link rel="stylesheet" href="./common.css">
+  <link rel="stylesheet" href="./plan.css">
+  <script type="module" src="./plan.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到计划正文</a>
+  <div class="page">
+    <header id="site-header"></header>
+    <main id="main" tabindex="-1">
+      <header class="page-heading plan-heading">
+        <div>
+          <p class="eyebrow">资料库维护 <span class="plan-kind" id="plan-kind" hidden></span></p>
+          <h1 id="plan-title">计划核对</h1>
+          <p class="plan-summary" id="plan-summary" hidden></p>
+        </div>
+        <span class="readonly-label" id="plan-readonly">只读核对</span>
+      </header>
+
+      <div class="empty-state" id="plan-loading" role="status" hidden><p>正在读取计划…</p></div>
+      <div class="empty-state" id="plan-error" hidden>
+        <h2 role="alert">暂时无法读取计划</h2>
+        <p>请重新读取计划内容。</p>
+        <button class="button primary" id="retry-plan" type="button">重新读取</button>
+      </div>
+
+      <div class="plan-layout" id="plan-layout" hidden>
+        <aside class="plan-aside" aria-label="计划摘要与目录" data-enter>
+          <div class="accent-panel plan-cover">
+            <p class="panel-kicker"><span>计划 / 核对目录</span><span class="mono" id="plan-cover-count"></span></p>
+            <p class="panel-word" aria-hidden="true" lang="en">PLAN</p>
+          </div>
+          <details class="plan-outline" id="plan-outline" open>
+            <summary class="plan-outline-toggle" id="plan-outline-toggle">
+              <span>核对目录</span>
+              <span class="plan-outline-meta"><span id="plan-outline-count"></span></span>
+            </summary>
+            <nav class="plan-nav" aria-label="计划核对目录">
+              <ol>
+                <li><a href="#plan-current" aria-current="location"><span class="mono" aria-hidden="true">01</span><span>现状</span></a></li>
+                <li><a href="#plan-operations"><span class="mono" aria-hidden="true">02</span><span>拟调整</span></a></li>
+                <li><a href="#plan-impact"><span class="mono" aria-hidden="true">03</span><span>冲突与影响</span></a></li>
+                <li><a href="#plan-config"><span class="mono" aria-hidden="true">04</span><span>待确认配置</span></a></li>
+              </ol>
+            </nav>
+          </details>
+          <div class="plan-reference">
+            <div class="plan-reference-row">
+              <dl>
+                <dt>计划标识</dt>
+                <dd><code class="mono" id="plan-id"></code></dd>
+              </dl>
+              <button class="button plan-copy" type="button" id="copy-plan" aria-label="复制计划标识">复制</button>
+            </div>
+            <p class="inline-feedback plan-feedback" role="status" id="plan-copy-status"></p>
+            <p class="plan-confirm-note">请在对话中按计划标识确认。</p>
+          </div>
+        </aside>
+
+        <div class="plan-content" data-enter>
+          <section class="plan-section" id="plan-current" aria-labelledby="plan-current-title" tabindex="-1">
+            <header class="plan-section-heading">
+              <h2 id="plan-current-title"><span class="mono section-number" aria-hidden="true">01</span>现状</h2>
+            </header>
+            <dl class="plan-target">
+              <dt>目标资料库</dt>
+              <dd><code class="mono" id="plan-library"></code></dd>
+            </dl>
+            <div id="plan-current-content"></div>
+          </section>
+
+          <section class="plan-section" id="plan-operations" aria-labelledby="plan-operations-title" tabindex="-1">
+            <header class="plan-section-heading">
+              <h2 id="plan-operations-title"><span class="mono section-number" aria-hidden="true">02</span>拟调整</h2>
+              <p class="section-meta" id="plan-operation-count"></p>
+            </header>
+            <div id="plan-operation-content"></div>
+          </section>
+
+          <section class="plan-section" id="plan-impact" aria-labelledby="plan-impact-title" tabindex="-1">
+            <header class="plan-section-heading">
+              <h2 id="plan-impact-title"><span class="mono section-number" aria-hidden="true">03</span>冲突与影响</h2>
+            </header>
+            <div id="plan-impact-content"></div>
+          </section>
+
+          <section class="plan-section" id="plan-config" aria-labelledby="plan-config-title" tabindex="-1">
+            <header class="plan-section-heading">
+              <h2 id="plan-config-title"><span class="mono section-number" aria-hidden="true">04</span>待确认配置</h2>
+            </header>
+            <div id="plan-config-content"></div>
+          </section>
+          <div class="plan-supplement" id="plan-supplement" hidden></div>
+        </div>
+      </div>
+      <noscript><p class="notice">启用 JavaScript 后可读取计划内容。</p></noscript>
+    </main>
+    <footer class="site-footer">
+      <span>Resource Atlas</span>
+      <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
+</body>
+</html>

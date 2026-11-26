@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>__ATLAS_TITLE__ · Resource Atlas</title>
+  <script>__ATLAS_SHARED_JS__</script>
+  <style>__ATLAS_SHARED_CSS__
+/* 独立核对文件与资料库共用顶栏视觉，保留可用的配色入口。 */
+.plan-header .header-tools { width: auto; margin: 0 0 0 auto; }
+.plan-error { margin-block: 8px 24px; }
+#plan-id { user-select: all; }
+
+.plan-heading {
+  position: relative;
+  align-items: flex-start;
+  padding: 28px 0 25px;
+}
+.plan-heading .eyebrow { padding-right: 92px; }
+.plan-kind::before { content: " / "; white-space: pre; }
+.plan-heading h1 {
+  margin-top: 6px;
+  font-size: clamp(30px, 2.8vw, 40px);
+  overflow-wrap: anywhere;
+}
+.plan-summary {
+  max-width: 67ch;
+  margin-top: 9px;
+  color: var(--muted);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.plan-heading > .readonly-label {
+  position: absolute;
+  inset: 29px 0 auto auto;
+  white-space: nowrap;
+}
+
+.plan-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 2.7vw, 39px);
+}
+.plan-aside, .plan-content { min-width: 0; }
+@media (min-width: 761px) and (min-height: 570px) {
+  .plan-aside { position: sticky; top: 24px; }
+}
+.plan-cover { padding: 17px 20px 15px; }
+.plan-cover .panel-word {
+  margin: 9px 0 0 -2px;
+  font-size: 64px;
+}
+.plan-outline { margin-top: 16px; }
+.plan-outline-toggle { display: none; }
+.plan-nav ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+.plan-nav a {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 26px minmax(0, 1fr) 16px;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  transition: background var(--fast) var(--ease);
+}
+.plan-nav a:hover { background: var(--soft); }
+.plan-nav a[aria-current="location"] {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+.plan-nav a[aria-current="location"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--accent);
+}
+.plan-nav a .mono { font-size: 12px; }
+.plan-nav a svg { width: 16px; height: 16px; transition: transform var(--fast) var(--ease); }
+.plan-nav a:hover svg { transform: translateX(2px); }
+.plan-nav a:focus-visible { outline-offset: -3px; }
+
+.plan-reference { padding: 15px 0 0; }
+.plan-reference-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 11px; }
+.plan-reference dl, .plan-reference dd { margin: 0; }
+.plan-reference dt { font-size: 12px; color: var(--muted); }
+.plan-reference code { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.plan-copy { padding-inline: 9px; font-size: 12px; }
+.plan-copy svg { width: 14px; height: 14px; }
+.plan-feedback { overflow-wrap: anywhere; }
+.plan-feedback:not(:empty) { margin-top: 7px; }
+.plan-confirm-note { margin-top: 7px; color: var(--muted); font-size: 12px; }
+
+.plan-section { border-top: 1px solid var(--ink); padding-top: 15px; }
+.plan-section + .plan-section { margin-top: 32px; }
+.plan-section:focus-visible { outline: none; }
+.plan-section:focus-visible > .plan-section-heading > h2 { outline: 2px solid var(--ink); outline-offset: 4px; }
+.plan-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 15px;
+}
+.plan-section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 25px;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.section-number {
+  min-width: 28px;
+  padding: 3px 0;
+  border-top: 2px solid var(--accent);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.section-meta { color: var(--muted); font-size: 12px; }
+.plan-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  margin: 0 0 13px;
+}
+.plan-target dt { color: var(--muted); font-size: 13px; }
+.plan-target dd { margin: 0; min-width: 0; max-width: 100%; }
+.plan-target code { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.plan-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-block: 1px solid var(--line);
+}
+.plan-metric { display: grid; align-content: start; gap: 5px; min-width: 0; padding: 11px 18px; }
+.plan-metric:nth-child(3n+1) { padding-left: 0; }
+.plan-metric:not(:nth-child(3n+1)) { border-left: 1px solid var(--line); }
+.plan-metric:nth-child(n+4) { border-top: 1px solid var(--line); }
+.plan-metric dt { order: 1; color: var(--muted); font-size: 13px; }
+.plan-metric dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.plan-metric .metric-number { font: 700 35px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.plan-empty { color: var(--muted); }
+
+.plan-operations { list-style: none; margin: 0; padding: 0; }
+.operation-row {
+  display: grid;
+  grid-template-columns: 34px minmax(142px, .78fr) minmax(0, 2fr);
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.operation-row:last-child { border-bottom: 1px solid var(--line); }
+.operation-number { padding-top: 2px; color: var(--muted); font-size: 13px; }
+.operation-label, .operation-info { min-width: 0; }
+.operation-label h3 { font-size: 19px; line-height: 1.38; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.operation-verb { margin-top: 3px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.operation-route {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(96px, 12vw, 180px)) 20px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin: 0;
+}
+.operation-route.is-single { grid-template-columns: minmax(0, 1fr); }
+.operation-route dl { min-width: 0; margin: 0; }
+.operation-route dt { margin-bottom: 2px; color: var(--muted); font-size: 12px; }
+.operation-route dd { margin: 0; }
+.operation-route code, .impact-path { font-size: 14px; overflow-wrap: anywhere; }
+.operation-route .operation-target code { font-weight: 700; }
+.route-arrow { margin-top: 23px; color: var(--muted); }
+.route-arrow svg { width: 17px; height: 17px; }
+.operation-reason { margin-top: 6px; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+
+.plan-disclosure { margin-top: 7px; }
+.plan-disclosure-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 6px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+  list-style: none;
+  transition: background var(--fast) var(--ease);
+  overflow-wrap: anywhere;
+}
+.plan-outline-toggle::-webkit-details-marker, .plan-disclosure-toggle::-webkit-details-marker { display: none; }
+.plan-disclosure-toggle:hover { background: var(--accent-soft); }
+.plan-disclosure-toggle:active, .plan-outline-toggle:active { transform: translateY(1px); }
+.plan-disclosure-toggle svg, .plan-outline-toggle svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--fast) var(--ease);
+}
+.plan-disclosure[open] > summary svg, .plan-outline[open] > summary svg { transform: rotate(180deg); }
+.plan-disclosure-body { min-width: 0; margin-top: 4px; padding-left: 10px; border-left: 1px solid var(--line); }
+.plan-supplement { margin-top: 22px; }
+
+.impact-group {
+  display: grid;
+  grid-template-columns: minmax(92px, .45fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.impact-group.warning { padding-inline: 16px; border-bottom-color: var(--line); }
+.impact-group h3 { font-size: 15px; line-height: 1.6; }
+.impact-group ul { list-style: none; margin: 0; padding: 0; }
+.impact-group li { white-space: pre-line; overflow-wrap: anywhere; }
+.impact-group li + li { margin-top: 14px; }
+.impact-path { display: block; margin-top: 4px; color: var(--muted); }
+
+.plan-fields { margin: 0; }
+.plan-field {
+  display: grid;
+  grid-template-columns: minmax(94px, .55fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 11px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.plan-field dt, .plan-field dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.plan-field dt { color: var(--muted); }
+.plan-field dd { white-space: pre-wrap; }
+.plan-field dd .plan-disclosure { margin-top: 0; }
+.plan-config-fields .plan-field:first-child { border-top: 1px solid var(--line); }
+.plan-structured {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .plan-layout { grid-template-columns: 227px minmax(0, 1fr); }
+  .operation-row { grid-template-columns: 25px minmax(115px, .74fr) minmax(0, 2fr); gap: 9px; }
+}
+@media (max-width: 760px) {
+  .plan-header .brand { font-size: clamp(16px, 5.15vw, 22px); }
+  .plan-header .primary-nav { margin-left: 12px; }
+  .plan-heading { padding: 17px 0 15px; }
+  .plan-heading h1 { margin-top: 4px; font-size: 27px; }
+  .plan-heading > .readonly-label { top: 18px; }
+  .plan-summary { margin-top: 6px; }
+  .plan-layout { grid-template-columns: minmax(0, 1fr); gap: 19px; }
+  .plan-cover { display: none; }
+  .plan-outline { margin-top: 0; }
+  .plan-outline-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 7px 11px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .plan-outline-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 400; }
+  .plan-nav ol { border-top: 0; }
+  .plan-reference { padding-block: 5px 2px; }
+  .plan-reference dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
+  .plan-reference dd { min-width: 0; }
+  .plan-reference .button { min-height: 44px; }
+  .plan-confirm-note { margin-top: 2px; }
+  .plan-section { padding-top: 12px; }
+  .plan-section + .plan-section { margin-top: 23px; }
+  .plan-section-heading { margin-bottom: 10px; }
+  .plan-section-heading h2 { font-size: 21px; gap: 8px; }
+  .section-number { min-width: 23px; font-size: 12px; }
+  .plan-target { margin-bottom: 9px; gap: 2px 10px; }
+  .plan-target code { font-size: 14px; }
+  .plan-metric { padding: 9px 11px; gap: 4px; }
+  .plan-metric .metric-number { font-size: 28px; }
+  .operation-row { grid-template-columns: 23px minmax(0, 1fr); row-gap: 7px; padding: 13px 0; }
+  .operation-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 7px; }
+  .operation-label h3 { font-size: 17px; }
+  .operation-verb { margin: 0; }
+  .operation-info { grid-column: 2; }
+  .operation-route { grid-template-columns: minmax(0, .85fr) 16px minmax(0, 1.37fr); gap: 6px; }
+  .operation-route code, .impact-path { font-size: 13px; }
+  .route-arrow { margin-top: 22px; }
+  .route-arrow svg { width: 15px; height: 15px; }
+  .impact-group { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 12px; }
+  .impact-group.warning { padding-inline: 12px; }
+  .plan-disclosure-toggle { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-nav a:hover svg, .plan-disclosure-toggle:active, .plan-outline-toggle:active { transform: none; }
+}
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到计划正文</a>
+  <div class="page">
+    <header id="site-header" class="site-header plan-header">
+      <div class="brand"><span class="brand-mark" id="brand-mark"></span>Resource Atlas</div>
+      <nav class="primary-nav" aria-label="当前位置"><span aria-current="page">计划核对</span></nav>
+      <div class="header-tools"><div id="theme-control"></div></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <header class="page-heading plan-heading">
+        <div>
+          <p class="eyebrow">资料库维护 <span class="plan-kind" id="plan-kind" hidden></span></p>
+          <h1 id="plan-title">计划核对</h1>
+          <p class="plan-summary" id="plan-summary" hidden></p>
+        </div>
+        <span class="readonly-label" id="plan-readonly">只读核对</span>
+      </header>
+
+      <div class="empty-state plan-error" id="plan-error" hidden>
+        <h2 role="alert">暂时无法读取计划</h2>
+        <p>请重新生成计划核对页。</p>
+      </div>
+
+      <div class="plan-layout" id="plan-layout" hidden>
+        <aside class="plan-aside" aria-label="计划摘要与目录" data-enter>
+          <div class="accent-panel plan-cover">
+            <p class="panel-kicker"><span>计划 / 核对目录</span><span class="mono" id="plan-cover-count"></span></p>
+            <p class="panel-word" aria-hidden="true" lang="en">PLAN</p>
+          </div>
+          <details class="plan-outline" id="plan-outline" open>
+            <summary class="plan-outline-toggle" id="plan-outline-toggle">
+              <span>核对目录</span>
+              <span class="plan-outline-meta"><span id="plan-outline-count"></span></span>
+            </summary>
+            <nav class="plan-nav" aria-label="计划核对目录">
+              <ol>
+                <li><a href="#plan-current" aria-current="location"><span class="mono" aria-hidden="true">01</span><span>现状</span></a></li>
+                <li><a href="#plan-operations"><span class="mono" aria-hidden="true">02</span><span>拟调整</span></a></li>
+                <li><a href="#plan-impact"><span class="mono" aria-hidden="true">03</span><span>冲突与影响</span></a></li>
+                <li><a href="#plan-config"><span class="mono" aria-hidden="true">04</span><span>待确认配置</span></a></li>
+              </ol>
+            </nav>
+          </details>
+          <div class="plan-reference">
+            <div class="plan-reference-row">
+              <dl>
+                <dt>计划标识</dt>
+                <dd><code class="mono" id="plan-id"></code></dd>
+              </dl>
+              <button class="button plan-copy" type="button" id="copy-plan" aria-label="复制计划标识">复制</button>
+            </div>
+            <p class="inline-feedback plan-feedback" role="status" id="plan-copy-status"></p>
+            <p class="plan-confirm-note" id="plan-confirm-note">请在对话中按计划标识确认。</p>
+          </div>
+        </aside>
+
+        <div class="plan-content" data-enter>
+          <section class="plan-section" id="plan-current" aria-labelledby="plan-current-title" tabindex="-1">
+            <header class="plan-section-heading">
+              <h2 id="plan-current-title"><span class="mono section-number" aria-hidden="true">01</span>现状</h2>
+            </header>
+            <dl class="plan-target">
+              <dt>目标资料库</dt>
+              <dd><code class="mono" id="plan-library"></code></dd>
+            </dl>
+            <div id="plan-current-content"></div>
+          </section>
+
+          <section class="plan-section" id="plan-operations" aria-labelledby="plan-operations-title" tabindex="-1">
+            <header class="plan-section-heading">
+              <h2 id="plan-operations-title"><span class="mono section-number" aria-hidden="true">02</span>拟调整</h2>
+              <p class="section-meta" id="plan-operation-count"></p>
+            </header>
+            <div id="plan-operation-content"></div>
+          </section>
+
+          <section class="plan-section" id="plan-impact" aria-labelledby="plan-impact-title" tabindex="-1">
+            <header class="plan-section-heading">
+              <h2 id="plan-impact-title"><span class="mono section-number" aria-hidden="true">03</span>冲突与影响</h2>
+            </header>
+            <div id="plan-impact-content"></div>
+          </section>
+
+          <section class="plan-section" id="plan-config" aria-labelledby="plan-config-title" tabindex="-1">
+            <header class="plan-section-heading">
+              <h2 id="plan-config-title"><span class="mono section-number" aria-hidden="true">04</span>待确认配置</h2>
+            </header>
+            <div id="plan-config-content"></div>
+          </section>
+          <div class="plan-supplement" id="plan-supplement" hidden></div>
+        </div>
+      </div>
+      <noscript><p class="notice">启用 JavaScript 后可读取计划内容。</p></noscript>
+    </main>
+    <footer class="site-footer">
+      <span>Resource Atlas</span>
+      <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
+<script id="atlas-data" type="application/json">__ATLAS_PAYLOAD__</script>
+<script>
+(() => {
+  "use strict";
+  const { initTheme, icon, animateIn, enterPage, copyText } = window.AtlasUI;
+  const get = id => document.getElementById(id);
+  const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  const hasText = value => typeof value === "string" && Boolean(value.trim());
+  const kinds = new Map([
+    ["init", "初始化"], ["initialize", "初始化"], ["collect", "资源收录"],
+    ["update", "资源更新"], ["reindex", "重建索引"],
+  ]);
+  const actions = new Map([
+    ["write", "写入文件"], ["create", "创建文件"], ["mkdir", "创建目录"], ["create_dir", "创建目录"],
+    ["copy", "复制文件"], ["move", "移动文件"], ["move-directory", "移动目录"], ["replace", "替换文件"],
+    ["archive", "归档"], ["delete", "移除"], ["reindex", "重建索引"],
+    ["git-init", "初始化 Git"], ["git_init", "初始化 Git"],
+  ]);
+  const metricLabels = new Map([["briefs", "简报"], ["reports", "研究报告"], ["domains", "领域"]]);
+  const configLabels = new Map([
+    ["library_name", "资料库名称"], ["collections_dir", "集合目录"], ["read_only", "只读访问"],
+    ["port", "本地访问端口"], ["obsidian_vault", "Obsidian 库名"], ["auto_commit", "Git 自动提交"],
+    ["viewer", "浏览入口"], ["git", "Git"],
+  ]);
+
+  function node(tag, className, content) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (content !== undefined) element.textContent = content;
+    return element;
+  }
+
+  function display(value) {
+    if (value === undefined) return "未提供";
+    if (value === null) return "未设置";
+    if (value === "") return "空字符串";
+    if (Array.isArray(value) && !value.length) return "暂无";
+    return typeof value === "string" ? value : JSON.stringify(value, null, 2);
+  }
+
+  function addIcon(element, name) {
+    // 仅插入共享的固定图标。计划内容一律通过文本节点写入。
+    element.insertAdjacentHTML("beforeend", icon(name));
+  }
+
+  function disclosure(label, content) {
+    const detail = node("details", "plan-disclosure");
+    const summary = node("summary", "plan-disclosure-toggle", label);
+    const body = node("div", "plan-disclosure-body");
+    addIcon(summary, "chevron");
+    body.append(content);
+    detail.append(summary, body);
+    detail.addEventListener("toggle", () => {
+      if (detail.open) animateIn(body, { duration: 180, distance: -4 });
+    });
+    return detail;
+  }
+
+  function structured(value) {
+    return node("pre", "plan-structured mono", display(value));
+  }
+
+  function fields(entries, config = false) {
+    const list = node("dl", config ? "plan-fields plan-config-fields" : "plan-fields");
+    for (const [key, value] of entries) {
+      const row = node("div", "plan-field");
+      const name = node("dt", "", config ? configLabels.get(key) ?? key : key);
+      const field = node("dd");
+      if (isRecord(value) || (Array.isArray(value) && value.length)) {
+        const contents = structured(value);
+        field.append(config && Object.keys(value).length ? disclosure("查看配置详情", contents) : contents);
+      } else {
+        field.textContent = display(value);
+        if (typeof value === "number" || typeof value === "boolean") field.className = "mono";
+      }
+      row.append(name, field);
+      list.append(row);
+    }
+    return list;
+  }
+
+  function appendExtra(parent, label, record) {
+    const entries = Object.entries(record);
+    if (entries.length) parent.append(disclosure(label, fields(entries)));
+  }
+
+  function renderCurrent(current) {
+    const area = get("plan-current-content");
+    if (!isRecord(current) || !Object.keys(current).length) {
+      area.append(node("p", "plan-empty", current == null || isRecord(current) ? "计划未单列现状。" : display(current)));
+      return;
+    }
+    const facts = node("dl", "plan-metrics");
+    const extra = [];
+    for (const [key, value] of Object.entries(current)) {
+      if (isRecord(value) || (Array.isArray(value) && value.some(item => typeof item === "object" && item !== null))) {
+        extra.push([key, value]);
+        continue;
+      }
+      const fact = node("div", "plan-metric");
+      const formatted = Array.isArray(value) && value.length ? value.map(display).join("、") : display(value);
+      fact.append(node("dt", "", metricLabels.get(key) ?? key),
+        node("dd", typeof value === "number" ? "metric-number" : "", formatted));
+      facts.append(fact);
+    }
+    if (facts.children.length) area.append(facts);
+    if (extra.length) area.append(disclosure("查看其他现状信息", fields(extra)));
+  }
+
+  function labeledPath(label, value, className) {
+    const path = node("dl", className);
+    const desc = node("dd");
+    desc.append(node("code", "mono", display(value)));
+    path.append(node("dt", "", label), desc);
+    return path;
+  }
+
+  function routeFor(operation) {
+    const destination = operation.destination;
+    const source = destination ? operation.path : operation.details.source;
+    const target = destination || operation.path;
+    const hasSource = hasText(source);
+    const route = node("div", hasSource ? "operation-route" : "operation-route is-single");
+    if (hasSource) {
+      const arrow = node("span", "route-arrow");
+      addIcon(arrow, "arrow");
+      route.append(labeledPath("来源", source, "operation-source"), arrow);
+    }
+    route.append(labeledPath("目标", target, "operation-target"));
+    return route;
+  }
+
+  function renderOperations(operations) {
+    const area = get("plan-operation-content");
+    const count = operations.length;
+    get("plan-operation-count").textContent = count ? count + " 项 · 按拟执行顺序" : "0 项拟调整";
+    get("plan-cover-count").textContent = count + " 项拟调整";
+    get("plan-outline-count").textContent = count + " 项拟调整";
+    if (!count) {
+      area.append(node("p", "plan-empty", "计划未列出拟调整事项。"));
+      return;
+    }
+    const list = node("ol", "plan-operations");
+    list.setAttribute("role", "list");
+    for (const operation of operations) {
+      const row = node("li", "operation-row");
+      row.dataset.operation = String(operation.id);
+      const number = node("span", "mono operation-number", String(operation.id).padStart(2, "0"));
+      number.setAttribute("aria-hidden", "true");
+      const label = node("div", "operation-label");
+      const action = actions.get(operation.action) ?? operation.action;
+      const title = hasText(operation.details.title) ? operation.details.title : action;
+      label.append(node("h3", "", title));
+      if (action !== title) label.append(node("p", "operation-verb", action));
+      const info = node("div", "operation-info");
+      info.append(routeFor(operation), node("p", "operation-reason", operation.reason));
+      const extra = Object.entries(operation.details).filter(([key, value]) =>
+        !(key === "title" && value === title) && !(key === "source" && !operation.destination && hasText(value)));
+      if (extra.length) info.append(disclosure("查看操作详情", fields(extra)));
+      row.append(number, label, info);
+      list.append(row);
+    }
+    area.append(list);
+  }
+
+  function renderImpact(plan) {
+    const area = get("plan-impact-content");
+    for (const [key, label] of [["conflicts", "冲突"], ["warnings", "警告"], ["impacts", "影响范围"]]) {
+      if (!plan[key].length) continue;
+      const group = node("div", key === "conflicts" ? "impact-group notice warning" : "impact-group");
+      const list = node("ul");
+      list.setAttribute("role", "list");
+      for (const entry of plan[key]) {
+        const item = node("li");
+        item.append(node("p", "", entry.message));
+        if (entry.path) item.append(node("code", "mono impact-path", entry.path));
+        appendExtra(item, "查看范围与附加信息", entry.details);
+        list.append(item);
+      }
+      group.append(node("h3", "", label), list);
+      area.append(group);
+    }
+    if (!area.children.length) area.append(node("p", "plan-empty", "计划未列出冲突、警告或影响说明。"));
+  }
+
+  function renderConfig(config) {
+    const area = get("plan-config-content");
+    if (config === null || (isRecord(config) && !Object.keys(config).length)) {
+      area.append(node("p", "plan-empty", "计划未提供配置内容。"));
+    } else {
+      area.append(isRecord(config) ? fields(Object.entries(config), true) : structured(config));
+    }
+  }
+
+  function wireOutline() {
+    const outline = get("plan-outline");
+    const toggle = get("plan-outline-toggle");
+    const nav = outline.querySelector("nav");
+    const links = [...nav.querySelectorAll("a")];
+    const sections = new Map(links.map(link => [link.hash, get(link.hash.slice(1))]));
+    const narrow = matchMedia("(max-width: 760px)");
+    const mark = hash => {
+      for (const link of links) {
+        if (link.hash === hash) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    };
+    const syncLayout = () => { outline.open = !narrow.matches; };
+    syncLayout();
+    narrow.addEventListener("change", syncLayout);
+    outline.addEventListener("toggle", () => {
+      if (narrow.matches && outline.open) animateIn(nav, { duration: 180, distance: -4 });
+    });
+    outline.addEventListener("keydown", event => {
+      if (event.key === "Escape" && narrow.matches && outline.open) {
+        event.preventDefault();
+        outline.open = false;
+        toggle.focus({ preventScroll: true });
+      }
+    });
+    for (const link of links) {
+      addIcon(link, "arrow");
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (narrow.matches) outline.open = false;
+        mark(link.hash);
+        requestAnimationFrame(() => sections.get(link.hash).focus({ preventScroll: true }));
+      });
+    }
+    window.addEventListener("hashchange", () => {
+      if (sections.has(location.hash)) mark(location.hash);
+    });
+    let pending = false;
+    window.addEventListener("scroll", () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        let active = "#plan-current";
+        for (const [hash, section] of sections) {
+          if (section.getBoundingClientRect().top <= 72) active = hash;
+        }
+        if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+          const anchored = sections.get(location.hash)?.getBoundingClientRect().top;
+          active = anchored >= 0 && anchored < innerHeight ? location.hash : "#plan-config";
+        }
+        mark(active);
+      });
+    }, { passive: true });
+    if (sections.has(location.hash)) {
+      mark(location.hash);
+      const target = sections.get(location.hash);
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant" }));
+    }
+  }
+
+  initTheme(get("theme-control"));
+  addIcon(get("brand-mark"), "layers");
+  get("plan-readonly").insertAdjacentHTML("afterbegin", icon("lock"));
+  addIcon(get("plan-outline-toggle").querySelector(".plan-outline-meta"), "chevron");
+  get("copy-plan").insertAdjacentHTML("afterbegin", icon("copy"));
+  try {
+    const plan = JSON.parse(get("atlas-data").textContent);
+    get("plan-title").textContent = plan.title;
+    get("plan-summary").textContent = plan.summary;
+    get("plan-summary").hidden = false;
+    get("plan-kind").textContent = kinds.get(plan.kind) ?? plan.kind;
+    get("plan-kind").hidden = plan.kind === "unknown";
+    get("plan-library").textContent = plan.library;
+    get("plan-id").textContent = plan.plan_id ?? "未提供";
+    get("copy-plan").hidden = plan.plan_id === null;
+    get("plan-confirm-note").hidden = plan.plan_id === null;
+    get("copy-plan").addEventListener("click", () => copyText(plan.plan_id, get("plan-copy-status")));
+    renderCurrent(plan.current);
+    renderOperations(plan.operations);
+    renderImpact(plan);
+    renderConfig(plan.config);
+    const supplement = get("plan-supplement");
+    appendExtra(supplement, "查看其他计划信息", plan.extra);
+    supplement.hidden = !supplement.children.length;
+    get("plan-layout").hidden = false;
+    wireOutline();
+    enterPage();
+  } catch {
+    get("plan-layout").hidden = true;
+    get("plan-error").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

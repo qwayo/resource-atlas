@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "summary": "对照接口定义检查文档，把缺失条件与含糊措辞逐项列出来。",
+  "use_when": [
+    "接口发生调整后，需要核对使用说明是否仍然成立。"
+  ],
+  "status": "partial",
+  "sources": []
+}

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>atlas-toolkit · 资源研究报告</title>
+  <style>
+    :root {
+      --canvas: #f7f7f6;
+      --surface: #ffffff;
+      --surface-soft: #f0f0ee;
+      --ink: #202020;
+      --muted: #666662;
+      --line: #dededb;
+      --selected: #242424;
+      --on-selected: #ffffff;
+      --on-selected-muted: #d1d1cd;
+      --focus: #555550;
+      --font-body: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      --font-code: "Consolas", "SFMono-Regular", "Liberation Mono", monospace;
+      --text-small: 12px;
+      --text-label: 13px;
+      --text-body: 15px;
+      --radius: 12px;
+      --radius-small: 7px;
+      --space-unit: 4px;
+      --motion-fast: 160ms;
+      --motion-ease: cubic-bezier(.2,.75,.25,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, summary { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    button, summary, a { touch-action: manipulation; }
+    button:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 4px;
+    }
+    button { color: inherit; }
+    svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .svg-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: fixed; top: 12px; left: 16px; z-index: 10; transform: translateY(-180%);
+      padding: 10px 16px; background: var(--selected); color: var(--on-selected); border-radius: var(--radius-small);
+    }
+    .skip-link:focus { transform: none; }
+    .page-width { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
+    .topbar { height: 56px; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 650; letter-spacing: .025em; }
+    .brand svg { width: 22px; height: 22px; stroke-width: 1.6; }
+    .document-kind { color: var(--muted); font-size: var(--text-label); }
+    main { padding-block: 32px 40px; }
+    .resource-identity { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 36px; }
+    .identity-main { display: flex; align-items: center; gap: 20px; min-width: 0; }
+    .resource-mark { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); flex: none; }
+    .resource-mark svg { width: 34px; height: 34px; stroke-width: 1.45; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-family: var(--font-code); font-size: 32px; line-height: 1.2; letter-spacing: -.055em; font-weight: 650; }
+    .resource-summary { margin-top: 10px; color: var(--muted); line-height: 1.6; }
+    .metadata { display: grid; grid-template-columns: repeat(4,auto); margin: 0; gap: 0; }
+    .metadata > div { padding-inline: 22px; border-left: 1px solid var(--line); }
+    .metadata > div:first-child { border: 0; padding-left: 0; }
+    .metadata > div:last-child { padding-right: 0; }
+    .metadata dt { color: var(--muted); font-size: var(--text-small); margin-bottom: 6px; }
+    .metadata dd { margin: 0; font-size: 14px; white-space: nowrap; }
+    .type-value { font-family: var(--font-code); font-size: 13px; }
+    .favorite-value { display: flex; align-items: center; gap: 6px; }
+    .favorite-value svg { width: 15px; height: 15px; fill: currentColor; stroke-width: 1; }
+    .analogy {
+      display: flex; align-items: baseline; gap: 18px; margin-top: 26px;
+      padding: 15px 20px; border-radius: var(--radius-small); background: var(--surface-soft);
+    }
+    .analogy-label { font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
+    .analogy p { color: #4e4e4b; font-size: 14px; }
+    .analogy code { font-family: var(--font-code); color: var(--ink); font-size: .95em; }
+    .report-grid { display: grid; grid-template-columns: minmax(332px,.335fr) minmax(0,.665fr); align-items: start; gap: 24px; margin-top: 28px; }
+    .directory-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding-bottom: 8px; min-width: 0; }
+    .directory-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 20px 17px; }
+    .directory-header h2 { font-size: 16px; font-weight: 650; }
+    .directory-total { font-size: var(--text-small); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .directory-list { list-style: none; padding: 0 7px; margin: 0; }
+    .directory-entry { margin: 0; padding: 0; position: relative; }
+    .directory-entry + .directory-entry::before { content: ""; position: absolute; top: 0; left: 13px; right: 13px; height: 1px; background: var(--line); }
+    .directory-entry:has(.directory-button[aria-pressed="true"])::before,
+    .directory-entry:has(.directory-button[aria-pressed="true"]) + .directory-entry::before { visibility: hidden; }
+    .directory-button {
+      position: relative; display: grid; grid-template-columns: 25px minmax(0,1fr) 16px;
+      align-items: center; width: 100%; min-height: 88px; gap: 13px; margin: 0;
+      border: 0; border-radius: var(--radius-small); padding: 16px 13px;
+      background: transparent; text-align: left; cursor: pointer;
+      transition: background var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+      scroll-margin-top: 20px;
+    }
+    .directory-button:hover { background: var(--surface-soft); }
+    .directory-button[aria-pressed="true"] { background: var(--selected); color: var(--on-selected); }
+    .directory-button:active { background: #e7e7e4; }
+    .directory-button[aria-pressed="true"]:active { background: #151515; }
+    .directory-button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
+    .directory-button > svg { width: 25px; height: 25px; }
+    .directory-copy { min-width: 0; }
+    .directory-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .directory-name { font-family: var(--font-code); font-size: 17px; line-height: 1.3; font-weight: 650; letter-spacing: -.025em; }
+    .directory-size { font-family: var(--font-code); font-size: var(--text-small); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .directory-purpose { display: block; margin-top: 6px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+    .directory-button[aria-pressed="true"] .directory-size,
+    .directory-button[aria-pressed="true"] .directory-purpose { color: var(--on-selected-muted); }
+    .directory-button .row-arrow { width: 16px; height: 16px; color: var(--muted); transition: transform var(--motion-fast) var(--motion-ease); }
+    .directory-button[aria-pressed="true"] .row-arrow { color: var(--on-selected); transform: translateX(2px); }
+    .directory-hint { padding: 13px 20px 10px; margin-top: 6px; color: var(--muted); font-size: var(--text-small); }
+    .desktop-details { min-width: 0; }
+    .detail-panel { border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; background: var(--surface); min-width: 0; }
+    .detail-header { display: flex; align-items: center; gap: 18px; min-height: 108px; padding: 22px 26px; color: var(--on-selected); background: var(--selected); }
+    .detail-icon { width: 42px; height: 42px; display: grid; place-items: center; }
+    .detail-icon svg { width: 35px; height: 35px; stroke-width: 1.4; }
+    .detail-heading { flex: 1; min-width: 0; }
+    .detail-overline { font-size: var(--text-small); color: var(--on-selected-muted); margin-bottom: 3px; letter-spacing: .04em; }
+    #detail-title { font-family: var(--font-code); font-size: 29px; font-weight: 600; line-height: 1.3; letter-spacing: -.04em; }
+    .detail-size { font-family: var(--font-code); font-size: var(--text-label); color: var(--on-selected-muted); white-space: nowrap; align-self: center; }
+    .detail-content { padding: 24px 26px 22px; }
+    .detail-content h3 { font-size: 15px; line-height: 1.5; font-weight: 650; }
+    #detail-description { margin-top: 8px; line-height: 1.75; color: #4e4e4b; }
+    .usecase { display: flex; align-items: baseline; gap: 16px; margin-top: 20px; padding: 13px 16px; border-radius: var(--radius-small); background: var(--canvas); }
+    .usecase-label { font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
+    #detail-usecase { font-size: 14px; color: #555551; line-height: 1.65; }
+    .evidence { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .evidence-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+    .evidence-heading span { color: var(--muted); font-size: var(--text-small); }
+    .source-item { border-bottom: 1px solid var(--line); }
+    .source-item:last-child { border-bottom: 0; }
+    .source-item summary { display: grid; grid-template-columns: 24px minmax(0,1fr) 16px; align-items: center; gap: 12px; padding: 13px 0; cursor: pointer; list-style: none; }
+    .source-item summary::-webkit-details-marker { display: none; }
+    .source-number { display: grid; place-items: center; height: 23px; width: 23px; border: 1px solid #c9c9c5; border-radius: 50%; font-size: 11px; font-family: var(--font-code); color: var(--muted); }
+    .source-titleline { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+    .source-name { font-family: var(--font-code); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+    .source-caption { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    .source-item summary .source-chevron { width: 16px; height: 16px; color: var(--muted); transition: transform var(--motion-fast) var(--motion-ease); }
+    .source-item[open] summary .source-chevron { transform: rotate(90deg); }
+    .source-item summary:hover .source-name { text-decoration: underline; text-underline-offset: 3px; }
+    .source-body { padding: 0 28px 15px 36px; font-size: 14px; line-height: 1.75; color: #555551; }
+    .source-kind { display: block; margin-top: 9px; color: var(--muted); font-size: var(--text-small); }
+    .back-to-directory { display: none; }
+    .inline-slot { display: none; }
+    .no-script { margin: 20px 0; padding: 16px; border: 1px solid var(--line); background: var(--surface); }
+    @media (max-width: 1150px) {
+      .resource-identity { grid-template-columns: 1fr; gap: 23px; }
+      .metadata { justify-content: start; margin-left: 84px; }
+      .metadata > div { padding-inline: 26px; }
+    }
+    @media (max-width: 1000px) {
+      .page-width { width: calc(100% - 48px); }
+      .report-grid { grid-template-columns: minmax(300px,.38fr) minmax(0,.62fr); gap: 20px; }
+      .directory-heading { gap: 6px; }
+      .directory-button { grid-template-columns: 22px minmax(0,1fr) 14px; gap: 10px; }
+      .directory-button > svg { width: 22px; }
+      .detail-header, .detail-content { padding-inline: 22px; }
+      .source-titleline { display: block; }
+      .source-caption { display: block; margin-top: 2px; }
+      .usecase { display: block; }
+      #detail-usecase { margin-top: 5px; }
+    }
+    @media (max-width: 800px) {
+      .page-width { width: calc(100% - 40px); }
+      .topbar { height: 50px; }
+      .brand { font-size: 13px; gap: 8px; }
+      .brand svg { width: 20px; height: 20px; }
+      .document-kind { font-size: 12px; }
+      main { padding-top: 24px; }
+      .resource-identity { gap: 21px; }
+      .identity-main { gap: 14px; align-items: flex-start; }
+      .resource-mark { width: 44px; height: 44px; border-radius: 10px; }
+      .resource-mark svg { width: 26px; height: 26px; }
+      h1 { font-size: 27px; padding-top: 3px; }
+      .resource-summary { margin-top: 8px; font-size: 14px; line-height: 1.65; }
+      .metadata { grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; margin: 0; row-gap: 15px; }
+      .metadata > div, .metadata > div:first-child, .metadata > div:last-child { padding: 0 0 0 14px; border-left: 1px solid var(--line); }
+      .metadata dt { margin-bottom: 3px; }
+      .metadata dd { font-size: 13px; }
+      .analogy { margin-top: 21px; padding: 13px 15px; gap: 6px; display: block; }
+      .analogy p { margin-top: 5px; font-size: 13px; line-height: 1.7; }
+      .analogy-label { font-size: 12px; }
+      .report-grid { display: block; margin-top: 25px; }
+      .directory-panel { padding-bottom: 4px; }
+      .directory-header { padding: 18px 16px 14px; }
+      .directory-header h2 { font-size: 15px; }
+      .directory-list { padding-inline: 6px; }
+      .directory-button { min-height: 86px; padding: 16px 12px; grid-template-columns: 23px minmax(0,1fr) 16px; gap: 12px; }
+      .directory-name { font-size: 17px; }
+      .directory-purpose { font-size: 13px; }
+      .directory-button[aria-pressed="true"] .row-arrow { transform: rotate(90deg); }
+      .directory-button[aria-pressed="true"] { border-radius: var(--radius-small) var(--radius-small) 0 0; }
+      .directory-hint { display: none; }
+      .desktop-details { display: none; }
+      .inline-slot:not(:empty) { display: block; padding-bottom: 10px; }
+      .detail-panel { border-radius: 0 0 var(--radius-small) var(--radius-small); border-color: #cfcfcb; overflow: visible; }
+      .detail-header {
+        position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+      }
+      .detail-icon { display: none; }
+      .detail-overline { color: var(--muted); font-size: 11px; margin: 0; }
+      #detail-title { font-size: 20px; line-height: 1.4; }
+      .detail-size { color: var(--muted); font-size: 12px; }
+      .detail-content { padding: 18px 16px 16px; }
+      .detail-content h3 { font-size: 14px; }
+      #detail-description { font-size: 14px; line-height: 1.75; }
+      .usecase { margin-top: 16px; padding: 12px; }
+      .usecase-label { font-size: 12px; }
+      #detail-usecase { font-size: 13px; }
+      .evidence { margin-top: 20px; padding-top: 16px; }
+      .evidence-heading { gap: 8px; }
+      .source-item summary { gap: 10px; grid-template-columns: 22px minmax(0,1fr) 14px; padding-block: 13px; }
+      .source-titleline { display: block; }
+      .source-name { font-size: 13px; }
+      .source-caption { font-size: 12px; }
+      .source-body { padding-inline: 32px 8px; font-size: 13px; }
+      .back-to-directory {
+        display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%;
+        margin-top: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius-small);
+        background: var(--surface); color: var(--muted); font-size: 13px; cursor: pointer;
+      }
+      .back-to-directory svg { width: 15px; height: 15px; transform: rotate(-90deg); }
+      .back-to-directory:hover { color: var(--ink); background: var(--surface-soft); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="m3 12 9 4 9-4M3 17l9 4 9-4"/></symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 5.5h6l2 2H21v12H3Z"/></symbol>
+      <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+      <symbol id="icon-document" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v5h4M9 12h6M9 16h6"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#directory-list">跳到目录清单</a>
+  <header class="topbar">
+    <div class="topbar-inner page-width">
+      <div class="brand"><svg aria-hidden="true"><use href="#icon-layers"/></svg><span>Resource Atlas</span></div>
+      <span class="document-kind">资源研究报告</span>
+    </div>
+  </header>
+  <main class="page-width">
+    <section class="resource-identity" aria-labelledby="resource-title">
+      <div class="identity-main">
+        <div class="resource-mark"><svg aria-hidden="true"><use href="#icon-layers"/></svg></div>
+        <div>
+          <h1 id="resource-title">atlas-toolkit</h1>
+          <p class="resource-summary">一套面向研究与自动化的 Skill / CLI 工具集。</p>
+        </div>
+      </div>
+      <dl class="metadata" aria-label="资源属性">
+        <div><dt>领域</dt><dd>编程 · AI 工具</dd></div>
+        <div><dt>类型</dt><dd class="type-value">Skill · CLI</dd></div>
+        <div><dt>来源</dt><dd>本地目录</dd></div>
+        <div><dt>收藏</dt><dd class="favorite-value"><svg aria-hidden="true"><use href="#icon-star"/></svg>已收藏</dd></div>
+      </dl>
+    </section>
+    <aside class="analogy" aria-label="通俗类比">
+      <span class="analogy-label">换个说法</span>
+      <p>像一套研究工具箱：<code>skills</code> 是工具，<code>cli</code> 是操作入口，<code>templates</code> 是产出的底稿。</p>
+    </aside>
+    <section class="report-grid" aria-label="目录结构与能力">
+      <div class="directory-panel">
+        <div class="directory-header"><h2>目录清单</h2><span class="directory-total">5 项 · 1,024 KB</span></div>
+        <ul id="directory-list" class="directory-list" aria-label="选择目录" tabindex="-1"></ul>
+        <p class="directory-hint">选择目录，阅读它的用途与依据。</p>
+      </div>
+      <div id="desktop-details" class="desktop-details">
+        <article id="directory-details" class="detail-panel" aria-labelledby="detail-title" data-active-directory="cli">
+          <header class="detail-header">
+            <div class="detail-icon"><svg aria-hidden="true"><use id="detail-icon-use" href="#icon-terminal"/></svg></div>
+            <div class="detail-heading"><p id="detail-overline" class="detail-overline"></p><h2 id="detail-title"></h2></div>
+            <span id="detail-size" class="detail-size"></span>
+          </header>
+          <div class="detail-content">
+            <section aria-labelledby="purpose-heading">
+              <h3 id="purpose-heading">用途说明</h3>
+              <p id="detail-description"></p>
+              <div class="usecase"><span class="usecase-label">何时有用</span><p id="detail-usecase"></p></div>
+            </section>
+            <section class="evidence" aria-labelledby="evidence-heading">
+              <div class="evidence-heading"><h3 id="evidence-heading">结论从哪里来</h3><span id="source-count"></span></div>
+              <div id="source-list"></div>
+            </section>
+            <button type="button" class="back-to-directory" id="back-to-directory"><svg aria-hidden="true"><use href="#icon-chevron"/></svg>返回目录</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <p id="selection-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="no-script">此报告需要启用浏览器 JavaScript，才能切换目录和阅读对应的研究依据。</p></noscript>
+  </main>
+  <template id="directory-template">
+    <li class="directory-entry">
+      <button type="button" class="directory-button" aria-pressed="false" aria-controls="directory-details">
+        <svg aria-hidden="true"><use href="#icon-folder"/></svg>
+        <span class="directory-copy">
+          <span class="directory-heading"><span class="directory-name"></span><span class="directory-size"></span></span>
+          <span class="directory-purpose"></span>
+        </span>
+        <svg class="row-arrow" aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+      <div class="inline-slot"></div>
+    </li>
+  </template>
+  <template id="source-template">
+    <details class="source-item">
+      <summary>
+        <span class="source-number"></span>
+        <span class="source-titleline"><span class="source-name"></span><span class="source-caption"></span></span>
+        <svg class="source-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </summary>
+      <div class="source-body"><p class="source-note"></p><span class="source-kind"></span></div>
+    </details>
+  </template>
+  <script>
+    "use strict";
+    // 本原型使用虚构资源；数据、体积及来源摘记不代表实际扫描或运行结果。
+    const directories = [
+      {
+        id: "skills", size: "128 KB", label: "可复用能力", icon: "layers",
+        purpose: "可复用的研究技能与执行约定",
+        description: "把资料检索、内容整理等研究步骤写成可重复使用的技能。每个技能说明它何时适用、需要哪些输入，以及应交付怎样的结果。",
+        usecase: "希望同一类研究保持稳定步骤，或把成熟做法交给 Agent 重复使用时。",
+        sources: [
+          { name: "README.md", caption: "技能的定位与使用方式", note: "项目说明将 skills 定位为可复用的研究能力，配合命令入口调用；技能负责定义任务步骤与交付要求。", kind: "项目说明 · 来源摘记" },
+          { name: "skills/", caption: "能力定义与执行约定", note: "技能内容按研究任务组织，记录适用场景、输入要求和结果格式；这里描述能力约定，不将目录存在等同于效果已验证。", kind: "目录内容 · 研究记录" },
+          { name: "docs/", caption: "技能扩展说明", note: "扩展说明解释怎样添加新的技能，以及如何与工具入口、报告模板保持一致。", kind: "使用文档 · 来源摘记" }
+        ]
+      },
+      {
+        id: "cli", size: "256 KB", label: "统一操作入口", icon: "terminal",
+        purpose: "统一的命令入口与流程编排",
+        description: "为技能调用、模板应用和常见研究步骤提供统一入口。把原本分散的操作组织成有明确输入与输出的流程，方便重复执行和组合使用。",
+        usecase: "需要批量整理资料，或把几个研究步骤串成固定流程时。",
+        sources: [
+          { name: "README.md", caption: "命令入口的职责", note: "项目说明把 cli 作为统一操作入口，由它连接技能、模板与报告产出；具体能力边界以各操作的参数和输出约定为准。", kind: "项目说明 · 来源摘记" },
+          { name: "cli/", caption: "命令与参数的组织", note: "目录职责记录涵盖操作入口、参数处理与步骤组合。这里支持对结构的判断，不代表命令已在本机执行。", kind: "目录内容 · 研究记录" },
+          { name: "docs/", caption: "流程与使用说明", note: "使用说明解释任务输入、步骤组合和结果位置，帮助判断入口适用于哪些重复工作。", kind: "使用文档 · 来源摘记" }
+        ]
+      },
+      {
+        id: "templates", size: "64 KB", label: "结构化产出", icon: "document",
+        purpose: "简报与报告的结构化底稿",
+        description: "为简报、研究报告等产出提供统一结构。模板保留标题、摘要、能力说明与来源位置，让每次研究都能按相同的阅读顺序交付。",
+        usecase: "要让多份资源报告便于比较，或不想每次重新整理文档结构时。",
+        sources: [
+          { name: "README.md", caption: "模板与产出的关系", note: "项目说明将模板作为研究结果的组织方式，负责信息顺序和展示结构，研究事实仍来自本次资料。", kind: "项目说明 · 来源摘记" },
+          { name: "templates/", caption: "简报与报告的字段结构", note: "模板按产出类型组织，包含摘要、能力与依据等位置；它提供写作和呈现的底稿，不生成来源事实。", kind: "模板结构 · 研究记录" },
+          { name: "docs/", caption: "模板使用约定", note: "文档约定哪些字段来自资源属性，哪些来自研究内容，帮助避免在多份产出中重复维护同一信息。", kind: "使用文档 · 来源摘记" }
+        ]
+      },
+      {
+        id: "docs", size: "192 KB", label: "理解与使用", icon: "book",
+        purpose: "概念、用法与扩展说明",
+        description: "集中解释项目概念、使用方式和扩展约定。既帮助第一次接触的人理解各目录的分工，也为以后回看某项能力的边界保留依据。",
+        usecase: "第一次上手、核对一个概念，或准备添加自己的技能与模板时。",
+        sources: [
+          { name: "README.md", caption: "文档入口与阅读顺序", note: "项目入口说明指向概念、使用和扩展文档，使读者可以先理解整体，再查看具体能力。", kind: "项目说明 · 来源摘记" },
+          { name: "docs/", caption: "概念与使用内容", note: "文档职责涵盖术语解释、输入输出、典型使用方式和扩展要求，承担对资源的长期说明。", kind: "文档内容 · 研究记录" },
+          { name: "skills/", caption: "与能力约定相互参照", note: "技能中记录的适用场景和交付要求应能与使用文档相互印证；阅读时需要同时留意两者的边界。", kind: "关联内容 · 研究记录" }
+        ]
+      },
+      {
+        id: "assets", size: "384 KB", label: "配套材料", icon: "image",
+        purpose: "报告使用的图像与配套素材",
+        description: "保存报告引用的图像、图示和配套材料。把视觉资料与正文分开组织，便于复用，并保留材料与研究说明之间的对应关系。",
+        usecase: "研究需要截图、图示或效果图佐证，或要再次取用同一份材料时。",
+        sources: [
+          { name: "README.md", caption: "配套材料的范围", note: "项目说明把 assets 归为报告配套材料，与技能和命令实现分开组织。", kind: "项目说明 · 来源摘记" },
+          { name: "assets/", caption: "视觉材料与相关内容", note: "目录用于容纳图像和配套材料；材料自身的来源、用途与研究结论需要分别记录。", kind: "目录内容 · 研究记录" },
+          { name: "docs/", caption: "素材引用约定", note: "使用约定说明如何从报告引用素材，并保持正文说明、文件位置和来源记录能够相互对应。", kind: "使用文档 · 来源摘记" }
+        ]
+      }
+    ];
+    const list = document.getElementById("directory-list");
+    const panel = document.getElementById("directory-details");
+    const desktopSlot = document.getElementById("desktop-details");
+    const narrowScreen = window.matchMedia("(max-width: 800px)");
+    let selectedId = "cli";
+
+    directories.forEach(function (directory) {
+      const entry = document.getElementById("directory-template").content.firstElementChild.cloneNode(true);
+      entry.dataset.directoryEntry = directory.id;
+      const button = entry.querySelector("button");
+      button.id = "directory-" + directory.id;
+      button.dataset.directory = directory.id;
+      entry.querySelector(".directory-name").textContent = directory.id + "/";
+      entry.querySelector(".directory-size").textContent = directory.size;
+      entry.querySelector(".directory-purpose").textContent = directory.purpose;
+      button.addEventListener("click", function () {
+        button.focus({ preventScroll: true });
+        selectDirectory(directory.id, true);
+      });
+      button.addEventListener("keydown", function (event) {
+        const currentIndex = directories.findIndex(function (item) { return item.id === directory.id; });
+        let nextIndex;
+        if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % directories.length;
+        if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + directories.length) % directories.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = directories.length - 1;
+        if (nextIndex === undefined) return;
+        event.preventDefault();
+        const next = directories[nextIndex];
+        document.getElementById("directory-" + next.id).focus({ preventScroll: true });
+        selectDirectory(next.id, true);
+      });
+      list.appendChild(entry);
+    });
+
+    function placeDetails() {
+      const selectedButton = document.getElementById("directory-" + selectedId);
+      const target = narrowScreen.matches ? selectedButton.parentElement.querySelector(".inline-slot") : desktopSlot;
+      if (panel.parentElement !== target) target.appendChild(panel);
+      list.querySelectorAll(".directory-button").forEach(function (button) {
+        if (narrowScreen.matches) button.setAttribute("aria-expanded", String(button.dataset.directory === selectedId));
+        else button.removeAttribute("aria-expanded");
+      });
+    }
+
+    function selectDirectory(id, fromUser) {
+      const directory = directories.find(function (item) { return item.id === id; });
+      if (!directory) return;
+      const changed = selectedId !== id || !document.getElementById("detail-title").textContent;
+      selectedId = id;
+      list.querySelectorAll(".directory-button").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.directory === id));
+      });
+      panel.dataset.activeDirectory = id;
+      if (changed) {
+        const index = directories.indexOf(directory) + 1;
+        document.getElementById("detail-overline").textContent = "0" + index + " / 05 · " + directory.label;
+        document.getElementById("detail-title").textContent = directory.id + "/";
+        document.getElementById("detail-size").textContent = directory.size;
+        document.getElementById("detail-icon-use").setAttribute("href", "#icon-" + directory.icon);
+        document.getElementById("detail-description").textContent = directory.description;
+        document.getElementById("detail-usecase").textContent = directory.usecase;
+        document.getElementById("source-count").textContent = directory.sources.length + " 条依据 · 点击展开";
+        const sources = document.getElementById("source-list");
+        sources.replaceChildren();
+        directory.sources.forEach(function (source, sourceIndex) {
+          const item = document.getElementById("source-template").content.firstElementChild.cloneNode(true);
+          item.dataset.source = String(sourceIndex + 1);
+          item.querySelector(".source-number").textContent = String(sourceIndex + 1).padStart(2, "0");
+          item.querySelector(".source-name").textContent = source.name;
+          item.querySelector(".source-caption").textContent = source.caption;
+          item.querySelector(".source-note").textContent = source.note;
+          item.querySelector(".source-kind").textContent = source.kind;
+          sources.appendChild(item);
+        });
+        if (fromUser) document.getElementById("selection-status").textContent = "已选择 " + id + "，显示用途与 " + directory.sources.length + " 条依据。";
+      }
+      placeDetails();
+      if (fromUser && narrowScreen.matches) {
+        document.getElementById("directory-" + id).scrollIntoView({ block: "start", behavior: "auto" });
+      }
+    }
+
+    narrowScreen.addEventListener("change", placeDetails);
+    document.getElementById("back-to-directory").addEventListener("click", function () {
+      const button = document.getElementById("directory-" + selectedId);
+      button.focus({ preventScroll: true });
+      button.scrollIntoView({ block: "start", behavior: "auto" });
+    });
+    selectDirectory(selectedId, false);
+  </script>
+</body>
+</html>
+

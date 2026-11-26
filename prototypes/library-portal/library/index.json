@@ -1,0 +1,213 @@
+{
+  "name": "个人资料库",
+  "domains": [
+    "编程",
+    "知识管理",
+    "内容创作",
+    "视觉设计"
+  ],
+  "types": [
+    "Skill",
+    "CLI",
+    "MCP",
+    "文章",
+    "提示词",
+    "素材"
+  ],
+  "obsidian": {
+    "vaultName": null
+  },
+  "resources": [
+    {
+      "id": "research-kit",
+      "title": "Research Kit",
+      "domain": "编程",
+      "types": [
+        "Skill",
+        "CLI"
+      ],
+      "summary": "把资料研究整理成可复用的流程。",
+      "tags": [
+        "资料研究",
+        "自动化"
+      ],
+      "fav": true,
+      "updated": "2026-11-15",
+      "documents": {
+        "brief": "library/编程/research-kit/brief.md",
+        "report": "library/编程/research-kit/report.md"
+      }
+    },
+    {
+      "id": "browser-trace",
+      "title": "Browser Trace MCP",
+      "domain": "编程",
+      "types": [
+        "MCP"
+      ],
+      "summary": "读取页面结构、提取正文，让网页操作有可追溯的上下文。",
+      "tags": [
+        "浏览器",
+        "页面提取"
+      ],
+      "fav": false,
+      "updated": "2026-11-14",
+      "documents": {
+        "brief": "library/编程/browser-trace/brief.md",
+        "report": "library/编程/browser-trace/report.md"
+      }
+    },
+    {
+      "id": "context-bridge",
+      "title": "Context Bridge",
+      "domain": "知识管理",
+      "types": [
+        "MCP"
+      ],
+      "summary": "为 Agent 提供按关键词检索和读取本地笔记的工具。",
+      "tags": [
+        "笔记检索",
+        "上下文"
+      ],
+      "fav": true,
+      "updated": "2026-11-14",
+      "documents": {
+        "brief": "library/知识管理/context-bridge/brief.md",
+        "report": "library/知识管理/context-bridge/report.md"
+      }
+    },
+    {
+      "id": "progressive-notes",
+      "title": "渐进式摘要法：让笔记经得起重读",
+      "domain": "知识管理",
+      "types": [
+        "文章"
+      ],
+      "summary": "从原文到重点再到自己的判断，逐层减少下一次阅读的成本。",
+      "tags": [
+        "阅读方法",
+        "笔记"
+      ],
+      "fav": false,
+      "updated": "2026-11-13",
+      "documents": {
+        "brief": "library/知识管理/progressive-notes/brief.md",
+        "report": "library/知识管理/progressive-notes/report.md"
+      }
+    },
+    {
+      "id": "cli-composition",
+      "title": "命令行工具的可组合设计",
+      "domain": "编程",
+      "types": [
+        "文章"
+      ],
+      "summary": "从输入、输出和错误边界，理解小工具如何接成可靠流程。",
+      "tags": [
+        "接口设计",
+        "命令行"
+      ],
+      "fav": true,
+      "updated": "2026-11-12",
+      "documents": {
+        "brief": "library/编程/cli-composition/brief.md"
+      }
+    },
+    {
+      "id": "api-review",
+      "title": "接口说明校对",
+      "domain": "编程",
+      "types": [
+        "Skill",
+        "提示词"
+      ],
+      "summary": "对照接口定义检查文档，把缺失条件与含糊措辞逐项列出来。",
+      "tags": [
+        "文档校对",
+        "接口"
+      ],
+      "fav": false,
+      "updated": "2026-11-12",
+      "documents": {
+        "brief": "library/编程/api-review/brief.md",
+        "report": "library/编程/api-review/report.md"
+      }
+    },
+    {
+      "id": "longform-digest",
+      "title": "长文提炼提示词",
+      "domain": "内容创作",
+      "types": [
+        "提示词"
+      ],
+      "summary": "提炼主张、论据与不确定处，保留原文的推理关系。",
+      "tags": [
+        "内容提炼",
+        "写作"
+      ],
+      "fav": true,
+      "updated": "2026-11-11",
+      "documents": {
+        "brief": "library/内容创作/longform-digest/brief.md"
+      }
+    },
+    {
+      "id": "clipnote",
+      "title": "Clipnote",
+      "domain": "内容创作",
+      "types": [
+        "Skill",
+        "CLI"
+      ],
+      "summary": "把零散素材整理成选题卡，按来源保存事实与自己的想法。",
+      "tags": [
+        "选题",
+        "素材整理"
+      ],
+      "fav": false,
+      "updated": "2026-11-10",
+      "documents": {
+        "brief": "library/内容创作/clipnote/brief.md",
+        "report": "library/内容创作/clipnote/report.md"
+      }
+    },
+    {
+      "id": "grayscale-prompt",
+      "title": "灰阶界面构图提示词",
+      "domain": "视觉设计",
+      "types": [
+        "提示词",
+        "素材"
+      ],
+      "summary": "用灰阶和比例先确定信息层级，再进入颜色与细节。",
+      "tags": [
+        "界面构图",
+        "视觉层级"
+      ],
+      "fav": true,
+      "updated": "2026-11-09",
+      "documents": {
+        "brief": "library/视觉设计/grayscale-prompt/brief.md",
+        "report": "library/视觉设计/grayscale-prompt/report.md"
+      }
+    },
+    {
+      "id": "reading-rhythm",
+      "title": "排版节奏与阅读层级",
+      "domain": "视觉设计",
+      "types": [
+        "文章"
+      ],
+      "summary": "通过行长、间距与字重，让长内容有清晰的阅读停顿。",
+      "tags": [
+        "排版",
+        "可读性"
+      ],
+      "fav": false,
+      "updated": "2026-11-08",
+      "documents": {
+        "brief": "library/视觉设计/reading-rhythm/brief.md"
+      }
+    }
+  ]
+}

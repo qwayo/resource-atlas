@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "summary": "从原文到重点再到自己的判断，逐层减少下一次阅读的成本。",
+  "use_when": [
+    "已有较多阅读笔记，但再次回看时仍需从头寻找重点。"
+  ],
+  "status": "partial",
+  "sources": []
+}

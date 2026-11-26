@@ -1,0 +1,22 @@
+[
+  {
+    "file": "page-missing-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "missing",
+    "animationWaitMs": 28,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-missing-390x844.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "missing",
+    "animationWaitMs": 37,
+    "issues": [],
+    "lint": []
+  }
+]

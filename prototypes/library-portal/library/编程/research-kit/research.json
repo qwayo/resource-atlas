@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "summary": "把资料研究整理成可复用的流程。",
+  "use_when": [
+    "需要反复整理同类资料，并希望每次都留下可回看的说明与依据。"
+  ],
+  "status": "partial",
+  "sources": []
+}

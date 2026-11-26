@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "summary": "把零散素材整理成选题卡，按来源保存事实与自己的想法。",
+  "use_when": [
+    "手上已有零散素材，需要形成可以继续写作的选题说明。"
+  ],
+  "status": "partial",
+  "sources": []
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "page-reader-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "reader",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-return-filter-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "return-filter",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-empty-recovery-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "group": "empty-recovery",
+    "animationWaitMs": 31,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-reader-390x844.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "reader",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-return-filter-390x844.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "return-filter",
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": []
+  },
+  {
+    "file": "page-empty-recovery-390x844.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "group": "empty-recovery",
+    "animationWaitMs": 34,
+    "issues": [],
+    "lint": []
+  }
+]

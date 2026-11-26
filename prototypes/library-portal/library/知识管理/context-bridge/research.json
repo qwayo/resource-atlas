@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "summary": "为 Agent 提供按关键词检索和读取本地笔记的工具。",
+  "use_when": [
+    "围绕一个问题寻找相关笔记，并保留每条内容对应的原始位置。"
+  ],
+  "status": "partial",
+  "sources": []
+}
